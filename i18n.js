@@ -27,7 +27,7 @@ const TRANSLATIONS = {
     'theme.toLight': 'Switch to light theme',
 
     'hero.eyebrow': 'Open to software engineering internships',
-    'hero.title': 'Hi, I\'m <span class="accent">Roham</span>.<br>I build software with Python.',
+    'hero.title': 'Hi, I\'m <span class="accent">Roham Abootorabian</span>.<br>I build software with Python.',
     'hero.lead': 'Third-year Computer Science student at Amirkabir University of Technology (Tehran Polytechnic), GPA 18/20. I work in Python and object-oriented design — building real-time networked apps, desktop GUIs, and database-driven tools.',
     'hero.cta1': 'See my projects',
     'hero.cta2': 'Get in touch',
@@ -142,7 +142,7 @@ const TRANSLATIONS = {
     'theme.toLight': 'تغییر به حالت روشن',
 
     'hero.eyebrow': 'آماده‌ی همکاری به‌عنوان کارآموز مهندسی نرم‌افزار',
-    'hero.title': 'سلام، من <span class="accent">روهام</span> هستم.<br>با Python نرم‌افزار می‌سازم.',
+    'hero.title': 'سلام، من <span class="accent">روهام ابوترابیان</span> هستم.<br>با Python نرم‌افزار می‌سازم.',
     'hero.lead': 'دانشجوی سال سوم علوم کامپیوتر دانشگاه صنعتی امیرکبیر (پلی‌تکنیک تهران) با معدل ۱۸. با Python و طراحی شیءگرا کار می‌کنم و برنامه‌های شبکه‌ای بلادرنگ، رابط‌های گرافیکی دسکتاپ و ابزارهای مبتنی بر پایگاه‌داده می‌سازم.',
     'hero.cta1': 'دیدن پروژه‌ها',
     'hero.cta2': 'تماس با من',
