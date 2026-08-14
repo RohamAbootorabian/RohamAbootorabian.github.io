@@ -137,19 +137,35 @@ a { color: inherit; }
 .nav__controls { grid-column: 3; justify-self: end; }
 
 .nav__logo {
-  display: inline-grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
   min-height: var(--tap-min);
-  min-width: var(--tap-min);
-  font-weight: 700;
-  font-size: 1.05rem;
   text-decoration: none;
-  letter-spacing: .04em;
-  border: 1.5px solid var(--text);
-  border-radius: var(--radius-sm);
-  transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+  color: var(--text);
+  transition: color var(--dur-fast) var(--ease);
 }
-.nav__logo:hover { color: var(--accent); border-color: var(--accent); }
+.nav__logo:hover { color: var(--accent); }
+
+.nav__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  /* A soft ring instead of a hard border, so it reads the same against
+     both the light and the dark background. */
+  box-shadow: 0 0 0 1.5px var(--border);
+}
+.nav__logo:hover .nav__avatar { box-shadow: 0 0 0 1.5px var(--accent); }
+
+.nav__name {
+  unicode-bidi: isolate;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
 
 .nav__links {
   display: flex;
@@ -644,6 +660,14 @@ a { color: inherit; }
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .about { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 800px) {
+  /* The centring grid mirrors its widest side column, so a ~200px name
+     also reserves ~200px on the controls side. Below this width that no
+     longer fits and the links drift off centre — the photo alone still
+     gets you back to the top. */
+  .nav__name { display: none; }
 }
 
 @media (max-width: 640px) {
