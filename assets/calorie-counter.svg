@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 533" width="800" height="533" role="img" aria-labelledby="t d">
+  <title id="t">Calorie Counter</title>
+  <desc id="d">A mobile app that turns a meal photo into calories, macros and a food quality score. Features: photo to nutrition analysis, macro breakdown, daily totals, and a private backend that keeps API keys off the device.</desc>
+
+  <style>
+    .bg    { fill: #eef1f5; }
+    .h1    { font: 700 44px "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #1d5b3a; letter-spacing: .5px; }
+    .lead  { font: 400 21px "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #2b3440; }
+    .item  { font: 400 22px "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #2b3440; }
+    .kcal  { font: 700 30px "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #17492e; }
+    .unit  { font: 500 14px "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #5c6675; }
+    .mac   { font: 600 13px "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #2b3440; }
+    .green { fill: #2e9e5b; }
+    .deep  { fill: #1d5b3a; }
+  </style>
+
+  <rect class="bg" width="800" height="533"/>
+
+  <!-- Title -->
+  <text class="h1" x="56" y="78">CALORIE</text>
+  <text class="h1" x="56" y="126">COUNTER</text>
+
+  <!-- Camera icon -->
+  <g transform="translate(56,158)">
+    <rect x="0" y="14" width="58" height="42" rx="8" class="deep"/>
+    <path d="M18 14 l6 -9 h10 l6 9 z" class="deep"/>
+    <circle cx="29" cy="35" r="13" fill="#eef1f5"/>
+    <circle cx="29" cy="35" r="7" class="green"/>
+    <rect x="0" y="64" width="58" height="7" rx="3" class="green"/>
+  </g>
+
+  <!-- Lead copy -->
+  <text class="lead" x="140" y="182">Photograph a meal, get its</text>
+  <text class="lead" x="140" y="210">nutrition back</text>
+
+  <!-- Feature list -->
+  <g>
+    <circle cx="66" cy="292" r="6" class="green"/><text class="item" x="90" y="300">Photo → nutrition analysis</text>
+    <circle cx="66" cy="340" r="6" class="green"/><text class="item" x="90" y="348">Macros &amp; food quality score</text>
+    <circle cx="66" cy="388" r="6" class="green"/><text class="item" x="90" y="396">Daily totals against goals</text>
+    <circle cx="66" cy="436" r="6" class="green"/><text class="item" x="90" y="444">Keys never leave the server</text>
+  </g>
+
+  <!-- Phone mockup -->
+  <g transform="translate(478,84)">
+    <rect x="0" y="0" width="244" height="366" rx="30" fill="#ffffff" stroke="#2e9e5b" stroke-width="7"/>
+    <rect x="92" y="16" width="60" height="7" rx="3.5" fill="#d6dbe4"/>
+
+    <!-- meal photo -->
+    <rect x="22" y="38" width="200" height="104" rx="12" fill="#e5eee8"/>
+    <circle cx="122" cy="90" r="34" fill="#f0c98a"/>
+    <circle cx="106" cy="82" r="11" fill="#c0554a"/>
+    <circle cx="134" cy="94" r="9" class="green"/>
+    <circle cx="120" cy="104" r="7" fill="#8a6a3f"/>
+
+    <!-- calorie readout -->
+    <text class="kcal" x="22" y="180">612</text>
+    <text class="unit" x="86" y="180">kcal</text>
+
+    <!-- macro bars: protein / carbs / fat -->
+    <g>
+      <text class="mac" x="22" y="212">Protein</text>
+      <rect x="22" y="220" width="200" height="10" rx="5" fill="#e2e6ec"/>
+      <rect x="22" y="220" width="132" height="10" rx="5" class="green"/>
+
+      <text class="mac" x="22" y="256">Carbs</text>
+      <rect x="22" y="264" width="200" height="10" rx="5" fill="#e2e6ec"/>
+      <rect x="22" y="264" width="168" height="10" rx="5" fill="#4a9fd8"/>
+
+      <text class="mac" x="22" y="300">Fat</text>
+      <rect x="22" y="308" width="200" height="10" rx="5" fill="#e2e6ec"/>
+      <rect x="22" y="308" width="84" height="10" rx="5" fill="#e8a33a"/>
+    </g>
+
+    <!-- quality score pill -->
+    <rect x="22" y="330" width="126" height="26" rx="13" fill="#d8f0e2"/>
+    <circle cx="40" cy="343" r="6" class="green"/>
+    <text class="mac" x="54" y="348">Quality 82</text>
+  </g>
+</svg>

@@ -75,6 +75,12 @@ const TRANSLATIONS = {
     'work.view': 'View on GitHub',
     'work.live': 'Live site',
     'work.source': 'Source',
+    'work.wip': 'In development',
+
+    'p7.meta': 'Personal project · built with Claude · 2026',
+    'p7.desc': 'A mobile app that turns a photo of a meal into calories, macros and a food-quality score. Expo and TypeScript on the phone; Supabase Postgres, Auth, Storage and Edge Functions behind it, with row-level security and six migrations. <strong>The phone never calls the AI provider</strong> — the photo goes to an Edge Function that calls a vision model and returns validated JSON, so the key stays off the device. Built alongside Claude: every feature starts as a written plan, passes an adversarial review, and only then gets built.',
+    'p7.aria': 'View Calorie Counter on GitHub (opens in a new tab)',
+    'p7.alt': 'Calorie Counter: a mobile app that turns a meal photo into calories, macros and a food quality score. Features listed are photo to nutrition analysis, macros and a quality score, daily totals against goals, and API keys that never leave the server, shown beside a phone displaying a meal photo with a calorie readout and macro bars.',
 
     'p5.meta': 'Personal project · 2026',
     'p5.desc': 'This site. Built from scratch with plain HTML, CSS and JavaScript — no framework and no build step. Fully bilingual in English and Persian with a right-to-left layout flip, light and dark themes, a token-based design system, and hand-drawn SVG artwork. Every colour pair meets <strong>WCAG AA contrast</strong> and the whole site weighs about 100&nbsp;KB.',
@@ -96,6 +102,7 @@ const TRANSLATIONS = {
     'tag.debugging': 'Debugging',
     'tag.docs': 'Documentation',
     'tag.aireview': 'AI code review',
+    'tag.aivision': 'AI vision',
     'tag.prompting': 'Prompt design',
     'tag.threading': 'Threading',
     'tag.tree': 'Tree structures',
@@ -202,6 +209,12 @@ const TRANSLATIONS = {
     'work.view': 'مشاهده در GitHub',
     'work.live': 'مشاهده‌ی سایت',
     'work.source': 'سورس‌کد',
+    'work.wip': 'در حال توسعه',
+
+    'p7.meta': 'پروژه‌ی شخصی · ساخته‌شده همراه با Claude · ۱۴۰۵',
+    'p7.desc': 'یک اپلیکیشن موبایل که از روی عکس غذا، کالری، درشت‌مغذی‌ها و امتیاز کیفیت غذا را برمی‌گرداند. سمت گوشی با Expo و TypeScript؛ پشت آن Supabase با Postgres، احراز هویت، فضای ذخیره‌سازی و Edge Function، به‌همراه امنیت سطح‌سطر و شش مهاجرت پایگاه‌داده. <strong>گوشی هیچ‌وقت مستقیم با سرویس هوش مصنوعی حرف نمی‌زند</strong> — عکس به یک Edge Function می‌رود، آنجا مدل تصویری فراخوانی می‌شود و JSON اعتبارسنجی‌شده برمی‌گردد، پس کلید API روی دستگاه قرار نمی‌گیرد. همراه با Claude ساخته شده: هر قابلیت اول به شکل یک پلن نوشته می‌شود، از یک بازبینی سخت‌گیرانه عبور می‌کند، و تازه بعد پیاده‌سازی می‌شود.',
+    'p7.aria': 'مشاهده‌ی Calorie Counter در GitHub (در تب جدید باز می‌شود)',
+    'p7.alt': 'Calorie Counter: اپلیکیشن موبایلی که عکس غذا را به کالری، درشت‌مغذی‌ها و امتیاز کیفیت تبدیل می‌کند. قابلیت‌های فهرست‌شده: تحلیل عکس به تغذیه، درشت‌مغذی‌ها و امتیاز کیفیت، جمع روزانه در برابر اهداف، و کلیدهای API که هرگز از سرور خارج نمی‌شوند، در کنار گوشی‌ای که عکس غذا، عدد کالری و نوارهای درشت‌مغذی را نشان می‌دهد.',
 
     'p5.meta': 'پروژه‌ی شخصی · ۱۴۰۵',
     'p5.desc': 'همین سایت. از صفر با HTML، CSS و JavaScript خالص ساخته شده — بدون فریم‌ورک و بدون مرحله‌ی build. کاملاً دوزبانه (فارسی و انگلیسی) با چیدمان راست‌چین، تم روشن و تاریک، سیستم طراحی مبتنی بر توکن، و تصاویر SVG دست‌ساز. همه‌ی ترکیب‌های رنگی استاندارد <strong>کنتراست WCAG AA</strong> را رعایت می‌کنند و حجم کل سایت حدود ۱۰۰ کیلوبایت است.',
@@ -223,6 +236,7 @@ const TRANSLATIONS = {
     'tag.debugging': 'اشکال‌زدایی',
     'tag.docs': 'مستندسازی',
     'tag.aireview': 'مرور کد با هوش مصنوعی',
+    'tag.aivision': 'بینایی ماشین',
     'tag.prompting': 'طراحی پرامپت',
     'tag.threading': 'Threading',
     'tag.tree': 'ساختار درختی',

@@ -108,8 +108,8 @@
 
   <!-- ?v= is bumped on every deploy so browsers fetch the new file instead
        of serving a stale cached copy -->
-  <link rel="stylesheet" href="fonts.css?v=9">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="fonts.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -328,6 +328,45 @@
       <div class="container">
         <h2 class="section__title reveal" data-i18n="work.title">Projects</h2>
         <div class="cards">
+
+          <article class="card reveal">
+            <div class="card__thumb card__thumb--img">
+              <img src="assets/calorie-counter.svg" width="800" height="533"
+                   loading="lazy" decoding="async" data-i18n-alt="p7.alt"
+                   alt="Calorie Counter: a mobile app that turns a meal photo into calories, macros and a food quality score. Features listed are photo to nutrition analysis, macros and a quality score, daily totals against goals, and API keys that never leave the server, shown beside a phone displaying a meal photo with a calorie readout and macro bars.">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">
+                Calorie Counter
+                <span class="card__status" data-i18n="work.wip">In development</span>
+              </h3>
+              <p class="card__meta" data-i18n="p7.meta">Personal project · built with Claude · 2026</p>
+              <p class="card__desc" data-i18n-html="p7.desc">
+                A mobile app that turns a photo of a meal into calories, macros and a
+                food-quality score. Expo and TypeScript on the phone; Supabase Postgres,
+                Auth, Storage and Edge Functions behind it, with row-level security and
+                six migrations. <strong>The phone never calls the AI provider</strong> —
+                the photo goes to an Edge Function that calls a vision model and returns
+                validated JSON, so the key stays off the device. Built alongside Claude:
+                every feature starts as a written plan, passes an adversarial review,
+                and only then gets built.
+              </p>
+              <ul class="tags tags--sm">
+                <li class="tag">TypeScript</li>
+                <li class="tag">React Native</li>
+                <li class="tag">Expo</li>
+                <li class="tag">Supabase</li>
+                <li class="tag">PostgreSQL</li>
+                <li class="tag" data-i18n="tag.aivision">AI vision</li>
+              </ul>
+              <a class="card__link" href="https://github.com/RohamAbootorabian/calorie-count"
+                 target="_blank" rel="noopener" data-i18n-aria="p7.aria"
+                 aria-label="View Calorie Counter on GitHub (opens in a new tab)">
+                <span data-i18n="work.view">View on GitHub</span>
+                <span class="arrow" aria-hidden="true">&#8594;</span>
+              </a>
+            </div>
+          </article>
 
           <article class="card reveal">
             <div class="card__thumb card__thumb--img">
@@ -578,7 +617,7 @@
     </div>
   </footer>
 
-  <script src="i18n.js?v=9"></script>
-  <script src="script.js?v=9"></script>
+  <script src="i18n.js?v=10"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

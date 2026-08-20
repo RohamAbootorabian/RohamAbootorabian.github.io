@@ -502,7 +502,29 @@ a { color: inherit; }
   flex-direction: column;
   flex: 1;
 }
-.card__title { font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-1); }
+.card__title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* Marks a project that is still moving, so a visitor reads it as work in
+   progress rather than something abandoned half-finished. */
+.card__status {
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 3px var(--space-2);
+  white-space: nowrap;
+}
 .card__meta {
   font-size: .82rem;
   color: var(--text-muted);
