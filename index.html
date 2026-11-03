@@ -39,8 +39,8 @@
   <meta name="twitter:title" content="Roham Abootorabian — Software Developer">
   <meta name="twitter:description" content="Computer Science student at Amirkabir University of Technology. I build complete systems: REST APIs, desktop applications, and the data layers behind them.">
   <meta name="twitter:image" content="https://rohamabootorabian.github.io/assets/og-image.png?v=4">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#eef1f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#071d26" media="(prefers-color-scheme: dark)">
 
   <!-- Structured data: tells search engines this page is a person, who that
        person is, and which accounts are the same person — instead of leaving
@@ -88,7 +88,6 @@
   <script>
     (function () {
       var d = document.documentElement;
-      d.classList.add('js');
       var saved = localStorage.getItem('theme');
       var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       d.setAttribute('data-theme', saved || (dark ? 'dark' : 'light'));
@@ -101,85 +100,204 @@
   </script>
 
   <!-- Fonts are served from this domain — no third-party requests at all.
-       The two faces used above the fold are preloaded so they start
-       downloading alongside the stylesheet instead of after it. -->
-  <link rel="preload" href="assets/fonts/inter-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+       Archivo is one variable file carrying every Latin weight and width the
+       page uses, so a single preload covers all the type above the fold. -->
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- ?v= is bumped on every deploy so browsers fetch the new file instead
        of serving a stale cached copy -->
-  <link rel="stylesheet" href="fonts.css?v=10">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="fonts.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
-  <header class="site-header">
-    <!-- dir="ltr" pins the header layout: the menu is English in both
+  <header class="masthead">
+    <!-- dir="ltr" pins the bar's layout: the menu is English in both
          languages, so it keeps the same order even when the page is RTL -->
-    <nav class="nav" aria-label="Main" dir="ltr">
-      <a class="nav__logo" href="#top" data-i18n-aria="nav.top" aria-label="Back to top">
+    <nav class="masthead__bar" aria-label="Main" dir="ltr">
+      <a class="masthead__id" href="#top" data-i18n-aria="nav.top" aria-label="Back to top">
         <!-- Decorative: the link is already named by its aria-label, so an
              alt here would just be read out twice. -->
-        <img class="nav__avatar" src="assets/roham-avatar.jpg?v=2" width="192" height="192"
+        <img class="masthead__avatar" src="assets/roham-avatar.jpg?v=2" width="192" height="192"
              alt="" decoding="async">
-        <span class="nav__name" data-i18n="nav.name">Roham Abootorabian</span>
+        <span class="masthead__name" data-i18n="nav.name">Roham Abootorabian</span>
       </a>
       <!-- Labels translate, but the bar keeps its LTR order (dir="ltr" above) -->
-      <ul class="nav__links">
+      <ul class="masthead__nav">
         <li><a href="#about"   data-i18n="nav.about">About</a></li>
         <li><a href="#skills"  data-i18n="nav.skills">Skills</a></li>
         <li><a href="#work"    data-i18n="nav.work">Projects</a></li>
         <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
 
-      <div class="nav__controls">
-        <button class="lang-toggle" id="langToggle" type="button"
+      <div class="masthead__controls">
+        <button class="control" id="langToggle" type="button"
                 data-i18n-aria="lang.switch" aria-label="Switch to Persian">
           <!-- The page ships in English, so this fallback must match
                TRANSLATIONS.en['lang.label'] — the English boot path skips
                applyLanguage() and leaves whatever is written here. -->
-          <span class="lang-toggle__label" data-i18n="lang.label">Fa</span>
+          <span class="control__lang" data-i18n="lang.label">Fa</span>
         </button>
-        <button class="theme-toggle" id="themeToggle" type="button"
+        <button class="control" id="themeToggle" type="button"
                 data-i18n-aria="theme.toDark" aria-label="Switch to dark theme" aria-pressed="false">
-          <span class="theme-toggle__icon" aria-hidden="true"></span>
+          <span class="control__theme" aria-hidden="true"></span>
         </button>
       </div>
     </nav>
   </header>
 
   <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="top">
-      <div class="container">
-        <p class="hero__eyebrow reveal" data-i18n="hero.eyebrow">Open to software engineering internships</p>
-        <h1 class="hero__title reveal" data-i18n-html="hero.title">
-          Hi, I'm <span class="accent">Roham Abootorabian</span>.<br>
-          I build software, end to end.
-        </h1>
-        <p class="hero__lead reveal" data-i18n="hero.lead">
-          Third-year Computer Science student at Amirkabir University of Technology
-          (Tehran Polytechnic), GPA 18/20. I design and build complete systems — REST
-          APIs, desktop interfaces, and the data layers behind them — and reach for
-          whichever language the problem calls for.
-        </p>
-        <div class="hero__actions reveal">
-          <a class="btn btn--primary" href="#work" data-i18n="hero.cta1">See my projects</a>
-          <a class="btn btn--ghost" href="#contact" data-i18n="hero.cta2">Get in touch</a>
+    <!-- ============================================================
+         OPENING
+
+         The claim, the situation behind it, and then an index of every
+         system on the page with the layers each one covers. Anyone can
+         write "I work across the whole stack", so the evidence for it
+         sits directly underneath the sentence that claims it.
+         ============================================================ -->
+    <section class="opening" id="top">
+      <div class="shell">
+        <div class="opening__head">
+          <!-- The count is stamped in by script.js from the number of rows
+               in the index below, so adding the eighth project updates the
+               headline instead of leaving it wrong. -->
+          <h1 class="opening__claim" data-i18n-html="hero.claim">
+            <span id="systemCount">Seven</span> systems, from the data layer
+            up to the screen.
+          </h1>
+
+          <div class="opening__situation">
+            <p data-i18n="hero.lead">
+              Third-year Computer Science student at Amirkabir University of
+              Technology (Tehran Polytechnic), GPA 18/20. I build small systems
+              the whole way down: the data they store, the logic over it, and
+              the interface someone actually uses.
+            </p>
+            <p class="opening__status" data-i18n="hero.status">
+              Open to software engineering internships
+            </p>
+            <div class="opening__actions">
+              <a class="action action--primary" href="mailto:abootorabianamir@gmail.com"
+                 data-i18n="hero.email">Email me</a>
+
+              <!-- download forces a save rather than opening in the browser's
+                   PDF viewer, and renames the file sensibly -->
+              <a class="action action--quiet"
+                 href="assets/Roham-Abootorabian-Resume.pdf?v=4"
+                 download="Roham-Abootorabian-Resume.pdf"
+                 data-i18n-aria="contact.resumeAria"
+                 aria-label="Download my resume as a PDF">
+                <svg class="action__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"
+                     fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/>
+                </svg>
+                <span data-i18n="contact.resume">Download resume</span>
+              </a>
+            </div>
+          </div>
         </div>
+
+        <h2 class="sr-only" id="indexTitle" data-i18n="index.title">The systems on this page</h2>
+        <ul class="index" aria-labelledby="indexTitle">
+          <li class="index__row">
+            <a class="index__link" href="#calorie-counter">
+              <span class="index__name">Calorie Counter</span>
+              <span class="flag" data-i18n="work.wip">In development</span>
+              <span class="index__leader" aria-hidden="true"></span>
+              <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
+                <li class="layer layer--on"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+                <li class="layer layer--on"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+                <li class="layer layer--on"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+              </ul>
+            </a>
+          </li>
+
+          <li class="index__row">
+            <a class="index__link" href="#portfolio">
+              <span class="index__name">Personal Portfolio Website</span>
+              <span class="index__leader" aria-hidden="true"></span>
+              <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
+                <li class="layer layer--on"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+                <li class="layer"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.off">not covered</span>)</span></li>
+                <li class="layer"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.off">not covered</span>)</span></li>
+              </ul>
+            </a>
+          </li>
+
+          <li class="index__row">
+            <a class="index__link" href="#flask-library-api">
+              <span class="index__name">Flask Library API</span>
+              <span class="index__leader" aria-hidden="true"></span>
+              <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
+                <li class="layer layer--on"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+                <li class="layer layer--on"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+                <li class="layer layer--on"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+              </ul>
+            </a>
+          </li>
+
+          <li class="index__row">
+            <a class="index__link" href="#simple-messenger">
+              <span class="index__name">Simple Messenger</span>
+              <span class="index__leader" aria-hidden="true"></span>
+              <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
+                <li class="layer layer--on"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+                <li class="layer layer--on"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+                <li class="layer layer--on"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+              </ul>
+            </a>
+          </li>
+
+          <li class="index__row">
+            <a class="index__link" href="#virtual-file-system">
+              <span class="index__name">Virtual File System</span>
+              <span class="index__leader" aria-hidden="true"></span>
+              <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
+                <li class="layer"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.off">not covered</span>)</span></li>
+                <li class="layer layer--on"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+                <li class="layer layer--on"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+              </ul>
+            </a>
+          </li>
+
+          <li class="index__row">
+            <a class="index__link" href="#smartbank-atm">
+              <span class="index__name">SmartBankATM</span>
+              <span class="index__leader" aria-hidden="true"></span>
+              <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
+                <li class="layer layer--on"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+                <li class="layer layer--on"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+                <li class="layer"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.off">not covered</span>)</span></li>
+              </ul>
+            </a>
+          </li>
+
+          <li class="index__row">
+            <a class="index__link" href="#library-management-system">
+              <span class="index__name">Library Management System</span>
+              <span class="index__leader" aria-hidden="true"></span>
+              <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
+                <li class="layer"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.off">not covered</span>)</span></li>
+                <li class="layer layer--on"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+                <li class="layer layer--on"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+              </ul>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
 
     <!-- ABOUT -->
     <section class="section" id="about">
-      <div class="container">
-        <h2 class="section__title reveal" data-i18n="about.title">About</h2>
-        <div class="about">
-          <div class="about__text reveal">
+      <div class="shell section__grid">
+        <h2 class="section__title" data-i18n="about.title">About</h2>
+        <div>
+          <div class="prose">
             <p data-i18n="about.p1">
               I'm a Computer Science student in Tehran. What interests me is how a
-              system fits together — where the data lives, how the pieces talk to each
+              system fits together: where the data lives, how the pieces talk to each
               other, and how it feels to use. Most of what I've built came out of
               university coursework and personal curiosity: a REST API with 12
               endpoints, a real-time messenger over raw sockets, a Unix-like virtual
@@ -187,303 +305,306 @@
               management system written in C.
             </p>
             <p data-i18n="about.p2">
-              The language has always been whatever the problem needed — Python, C,
-              JavaScript — and picking up the next one has never been the hard part.
+              The language has always been whatever the problem needed (Python, C,
+              JavaScript), and picking up the next one has never been the hard part.
               I'm comfortable across the stack a small project takes: designing the data
               layer, wiring up the logic, and building the interface people actually
               touch. I'm currently looking for an internship where I can work on real
               systems alongside people who've built them before.
             </p>
             <p data-i18n="about.p3">
-              AI tools are part of how I work day to day — Claude in particular. I use
+              AI tools are part of how I work day to day, Claude in particular. I use
               them to explore design options, review my own code, track down bugs and
               move faster through the parts that are mechanical. What ships still has
               to be understood and defended line by line, and that part stays mine.
             </p>
           </div>
 
-          <div class="about__aside reveal">
-            <h3 class="aside__title" data-i18n="about.eduTitle">Education</h3>
-            <div class="edu">
+          <div class="spec">
+            <p class="spec__label" data-i18n="about.eduTitle">Education</p>
+            <div class="spec__value">
               <p class="edu__degree" data-i18n="about.degree">BSc, Computer Science</p>
               <p class="edu__school" data-i18n-html="about.school">Amirkabir University of Technology<br>(Tehran Polytechnic)</p>
-              <p class="edu__meta" data-i18n="about.eduMeta">2024 – present · GPA 18/20</p>
+              <p class="edu__meta" data-i18n="about.eduMeta">2024 – present, GPA 18/20</p>
             </div>
+          </div>
 
-            <h3 class="aside__title" data-i18n="about.courseTitle">Coursework</h3>
-            <ul class="tags">
-              <li class="tag" data-i18n="course.ds">Data Structures</li>
-              <li class="tag" data-i18n="course.algo">Algorithm Design</li>
-              <li class="tag" data-i18n="course.ap">Advanced Programming</li>
-              <li class="tag" data-i18n="course.sd">Software Design</li>
-              <li class="tag" data-i18n="course.ai">Artificial Intelligence</li>
-              <li class="tag" data-i18n="course.cs">Computer Systems</li>
+          <div class="spec">
+            <p class="spec__label" data-i18n="about.courseTitle">Coursework</p>
+            <ul class="chips spec__value">
+              <li class="chip" data-i18n="course.ds">Data Structures</li>
+              <li class="chip" data-i18n="course.algo">Algorithm Design</li>
+              <li class="chip" data-i18n="course.ap">Advanced Programming</li>
+              <li class="chip" data-i18n="course.sd">Software Design</li>
+              <li class="chip" data-i18n="course.ai">Artificial Intelligence</li>
+              <li class="chip" data-i18n="course.cs">Computer Systems</li>
             </ul>
+          </div>
 
-            <h3 class="aside__title" data-i18n="about.langTitle">Languages</h3>
-            <ul class="tags">
-              <li class="tag" data-i18n="lang.fa">Persian — native</li>
-              <li class="tag" data-i18n="lang.en">English — professional</li>
+          <div class="spec">
+            <p class="spec__label" data-i18n="about.langTitle">Languages</p>
+            <ul class="chips spec__value">
+              <li class="chip" data-i18n="lang.fa">Persian — native</li>
+              <li class="chip" data-i18n="lang.en">English — professional</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SKILLS -->
-    <section class="section section--alt" id="skills">
-      <div class="container">
-        <h2 class="section__title reveal" data-i18n="skills.title">Skills</h2>
-        <div class="skills">
+    <!-- ============================================================
+         SKILLS
 
-          <!-- Grouped by what the work is, not by which language it happens
-               to be written in. Languages come last on purpose: they are the
-               tool, not the skill. -->
-          <div class="skill-group reveal">
-            <h3 class="skill-group__title" data-i18n="skills.backend">Backend &amp; APIs</h3>
-            <ul class="tags">
-              <li class="tag tag--strong" data-i18n="tag.restdesign">REST API design</li>
-              <li class="tag tag--strong">Flask</li>
-              <li class="tag">Django</li>
-              <li class="tag">OpenAPI</li>
-              <li class="tag" data-i18n="tag.reqval">Request validation</li>
-              <li class="tag">pytest</li>
+         Grouped by the three layers the page is organised around, so
+         the index at the top, this list and the projects below all
+         describe the same structure. Programming languages come last
+         on purpose: they are the tool, not the skill.
+         ============================================================ -->
+    <section class="section" id="skills">
+      <div class="shell section__grid">
+        <h2 class="section__title" data-i18n="skills.title">Skills</h2>
+        <div class="spec-pair">
+
+          <div class="spec">
+            <p class="spec__label" data-i18n="skills.interface">Interface</p>
+            <ul class="chips spec__value">
+              <li class="chip chip--strong" data-i18n="web.responsive">Responsive design</li>
+              <li class="chip chip--strong" data-i18n="web.a11y">Accessibility (WCAG)</li>
+              <li class="chip" data-i18n="web.rtl">RTL &amp; localization</li>
+              <li class="chip" data-i18n="web.tokens">Design systems</li>
+              <li class="chip">PyQt5 / PyQt6</li>
+              <li class="chip">SVG</li>
             </ul>
           </div>
 
-          <div class="skill-group reveal">
-            <h3 class="skill-group__title" data-i18n="skills.ui">Interfaces</h3>
-            <ul class="tags">
-              <li class="tag tag--strong" data-i18n="web.responsive">Responsive design</li>
-              <li class="tag tag--strong" data-i18n="web.a11y">Accessibility (WCAG)</li>
-              <li class="tag" data-i18n="web.rtl">RTL &amp; localization</li>
-              <li class="tag" data-i18n="web.tokens">Design systems</li>
-              <li class="tag">PyQt5 / PyQt6</li>
-              <li class="tag">SVG</li>
+          <div class="spec">
+            <p class="spec__label" data-i18n="skills.logic">Logic</p>
+            <ul class="chips spec__value">
+              <li class="chip chip--strong" data-i18n="tag.restdesign">REST API design</li>
+              <li class="chip chip--strong">Flask</li>
+              <li class="chip">Django</li>
+              <li class="chip">OpenAPI</li>
+              <li class="chip" data-i18n="tag.reqval">Request validation</li>
+              <li class="chip" data-i18n="skill.socket">Socket programming</li>
+              <li class="chip" data-i18n="skill.thread">Threading</li>
+              <li class="chip" data-i18n="skill.oop">OOP</li>
+              <li class="chip" data-i18n="tag.cli">CLI tools</li>
             </ul>
           </div>
 
-          <div class="skill-group reveal">
-            <h3 class="skill-group__title" data-i18n="skills.data">Data</h3>
-            <ul class="tags">
-              <li class="tag">SQL</li>
-              <li class="tag">SQLite</li>
-              <li class="tag">MySQL</li>
-              <li class="tag">JSON</li>
-              <li class="tag">pandas</li>
-              <li class="tag">NumPy</li>
+          <div class="spec">
+            <p class="spec__label" data-i18n="skills.data">Data</p>
+            <ul class="chips spec__value">
+              <li class="chip">SQL</li>
+              <li class="chip">SQLite</li>
+              <li class="chip">MySQL</li>
+              <li class="chip">PostgreSQL</li>
+              <li class="chip">JSON</li>
+              <li class="chip" data-i18n="tag.fileio">File I/O</li>
+              <li class="chip">pandas</li>
+              <li class="chip">NumPy</li>
             </ul>
           </div>
 
-          <div class="skill-group reveal">
-            <h3 class="skill-group__title" data-i18n="skills.systems">Systems &amp; concurrency</h3>
-            <ul class="tags">
-              <li class="tag" data-i18n="skill.socket">Socket programming</li>
-              <li class="tag" data-i18n="skill.thread">Threading</li>
-              <li class="tag" data-i18n="tag.cli">CLI tools</li>
-              <li class="tag" data-i18n="tag.fileio">File I/O</li>
-              <li class="tag" data-i18n="skill.oop">OOP</li>
+          <div class="spec">
+            <p class="spec__label" data-i18n="skills.practice">Engineering practice</p>
+            <ul class="chips spec__value">
+              <li class="chip">Git</li>
+              <li class="chip">GitHub</li>
+              <li class="chip" data-i18n="tag.testing">Testing</li>
+              <li class="chip">pytest</li>
+              <li class="chip" data-i18n="tag.debugging">Debugging</li>
+              <li class="chip" data-i18n="tag.docs">Documentation</li>
             </ul>
           </div>
 
-          <div class="skill-group reveal">
-            <h3 class="skill-group__title" data-i18n="skills.practice">Engineering practice</h3>
-            <ul class="tags">
-              <li class="tag">Git</li>
-              <li class="tag">GitHub</li>
-              <li class="tag" data-i18n="tag.testing">Testing</li>
-              <li class="tag" data-i18n="tag.debugging">Debugging</li>
-              <li class="tag" data-i18n="tag.docs">Documentation</li>
-              <li class="tag" data-i18n="skill.ai">AI / Machine learning</li>
+          <div class="spec">
+            <p class="spec__label" data-i18n="skills.aitools">Working with AI</p>
+            <ul class="chips spec__value">
+              <li class="chip chip--strong">Claude</li>
+              <li class="chip">Claude Code</li>
+              <li class="chip" data-i18n="tag.aireview">AI code review</li>
+              <li class="chip" data-i18n="tag.prompting">Prompt design</li>
+              <li class="chip" data-i18n="skill.ai">AI / Machine learning</li>
             </ul>
           </div>
 
-          <div class="skill-group reveal">
-            <h3 class="skill-group__title" data-i18n="skills.aitools">AI-assisted development</h3>
-            <ul class="tags">
-              <li class="tag tag--strong">Claude</li>
-              <li class="tag">Claude Code</li>
-              <li class="tag" data-i18n="tag.aireview">AI code review</li>
-              <li class="tag" data-i18n="tag.prompting">Prompt design</li>
+          <div class="spec">
+            <p class="spec__label" data-i18n="skills.langs">Languages</p>
+            <ul class="chips spec__value">
+              <li class="chip chip--strong">Python</li>
+              <li class="chip chip--strong">JavaScript</li>
+              <li class="chip">C</li>
+              <li class="chip">C++</li>
+              <li class="chip">HTML</li>
+              <li class="chip">CSS</li>
             </ul>
           </div>
 
-          <div class="skill-group reveal">
-            <h3 class="skill-group__title" data-i18n="skills.langs">Languages</h3>
-            <ul class="tags">
-              <li class="tag tag--strong">Python</li>
-              <li class="tag tag--strong">JavaScript</li>
-              <li class="tag">C</li>
-              <li class="tag">C++</li>
-              <li class="tag">HTML</li>
-              <li class="tag">CSS</li>
-            </ul>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS -->
+    <!-- ============================================================
+         WORK
+
+         The project still moving gets the wide treatment because it is
+         the current work; the finished six run as a list underneath.
+         No boxes: the artwork carries a panel, the text stands on the
+         page on its own.
+         ============================================================ -->
     <section class="section" id="work">
-      <div class="container">
-        <h2 class="section__title reveal" data-i18n="work.title">Projects</h2>
-        <div class="cards">
+      <div class="shell section__grid">
+        <h2 class="section__title" data-i18n="work.title">Projects</h2>
+        <div class="work">
 
-          <article class="card reveal">
-            <div class="card__thumb card__thumb--img">
+          <article class="entry entry--feature" id="calorie-counter">
+            <div class="entry__art">
               <img src="assets/calorie-counter.svg" width="800" height="533"
                    loading="lazy" decoding="async" data-i18n-alt="p7.alt"
                    alt="Calorie Counter: a mobile app that turns a meal photo into calories, macros and a food quality score. Features listed are photo to nutrition analysis, macros and a quality score, daily totals against goals, and API keys that never leave the server, shown beside a phone displaying a meal photo with a calorie readout and macro bars.">
             </div>
-            <div class="card__body">
-              <h3 class="card__title">
+            <div>
+              <h3 class="entry__title">
                 Calorie Counter
-                <span class="card__status" data-i18n="work.wip">In development</span>
+                <span class="flag" data-i18n="work.wip">In development</span>
               </h3>
-              <p class="card__meta" data-i18n="p7.meta">Personal project · built with Claude · 2026</p>
-              <p class="card__desc" data-i18n-html="p7.desc">
+              <p class="entry__meta" data-i18n="p7.meta">Personal project, built with Claude, 2026</p>
+              <p class="entry__desc" data-i18n-html="p7.desc">
                 A mobile app that turns a photo of a meal into calories, macros and a
                 food-quality score. Expo and TypeScript on the phone; Supabase Postgres,
                 Auth, Storage and Edge Functions behind it, with row-level security and
-                six migrations. <strong>The phone never calls the AI provider</strong> —
-                the photo goes to an Edge Function that calls a vision model and returns
+                six migrations. <strong>The phone never calls the AI provider.</strong>
+                The photo goes to an Edge Function that calls a vision model and returns
                 validated JSON, so the key stays off the device. Built alongside Claude:
                 every feature starts as a written plan, passes an adversarial review,
                 and only then gets built.
               </p>
-              <ul class="tags tags--sm">
-                <li class="tag">TypeScript</li>
-                <li class="tag">React Native</li>
-                <li class="tag">Expo</li>
-                <li class="tag">Supabase</li>
-                <li class="tag">PostgreSQL</li>
-                <li class="tag" data-i18n="tag.aivision">AI vision</li>
+              <ul class="chips">
+                <li class="chip">TypeScript</li>
+                <li class="chip">React Native</li>
+                <li class="chip">Expo</li>
+                <li class="chip">Supabase</li>
+                <li class="chip">PostgreSQL</li>
+                <li class="chip" data-i18n="tag.aivision">AI vision</li>
               </ul>
-              <a class="card__link" href="https://github.com/RohamAbootorabian/calorie-count"
-                 target="_blank" rel="noopener" data-i18n-aria="p7.aria"
-                 aria-label="View Calorie Counter on GitHub (opens in a new tab)">
-                <span data-i18n="work.view">View on GitHub</span>
-                <span class="arrow" aria-hidden="true">&#8594;</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="card__thumb card__thumb--img">
-              <img src="assets/portfolio-site.svg" width="800" height="533"
-                   loading="lazy" decoding="async" data-i18n-alt="p5.alt"
-                   alt="Personal Portfolio Website: a bilingual portfolio built with plain HTML, CSS and JavaScript. Features listed are English and Persian with RTL, light and dark themes, WCAG AA accessibility, and no frameworks, shown beside a browser split between a light left-to-right view and a dark right-to-left view.">
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Personal Portfolio Website</h3>
-              <p class="card__meta" data-i18n="p5.meta">Personal project · 2026</p>
-              <p class="card__desc" data-i18n-html="p5.desc">
-                This site. Built from scratch with plain HTML, CSS and JavaScript —
-                no framework and no build step. Fully bilingual in English and Persian
-                with a right-to-left layout flip, light and dark themes, a token-based
-                design system, and hand-drawn SVG artwork. Every colour pair meets
-                <strong>WCAG AA contrast</strong> and the whole site weighs about 100&nbsp;KB.
-              </p>
-              <ul class="tags tags--sm">
-                <li class="tag">HTML</li>
-                <li class="tag">CSS</li>
-                <li class="tag">JavaScript</li>
-                <li class="tag" data-i18n="web.rtl">RTL &amp; localization</li>
-                <li class="tag" data-i18n="web.a11y">Accessibility (WCAG)</li>
-              </ul>
-              <div class="card__links">
-                <a class="card__link" href="https://rohamabootorabian.github.io"
-                   target="_blank" rel="noopener" data-i18n-aria="p5.ariaLive"
-                   aria-label="Open the live portfolio site (opens in a new tab)">
-                  <span data-i18n="work.live">Live site</span>
-                  <span class="arrow" aria-hidden="true">→</span>
-                </a>
-                <a class="card__link" href="https://github.com/RohamAbootorabian/RohamAbootorabian.github.io"
-                   target="_blank" rel="noopener" data-i18n-aria="p5.aria"
-                   aria-label="View the portfolio source on GitHub (opens in a new tab)">
-                  <span data-i18n="work.source">Source</span>
-                  <span class="arrow" aria-hidden="true">→</span>
-                </a>
+              <div class="entry__links">
+                <a class="link" href="https://github.com/RohamAbootorabian/calorie-count"
+                   target="_blank" rel="noopener" data-i18n-aria="p7.aria"
+                   aria-label="View Calorie Counter on GitHub (opens in a new tab)"
+                   data-i18n="work.view">View on GitHub</a>
               </div>
             </div>
           </article>
 
-          <article class="card reveal">
-            <div class="card__thumb card__thumb--img">
-              <img src="assets/flask-library-api.svg" width="800" height="533"
-                   loading="lazy" decoding="async" data-i18n-alt="p6.alt"
-                   alt="Flask Library API: a REST API for a library built with Flask. Features listed are 12 REST endpoints, books, users and reservations, a JSON persistence layer, and an OpenAPI spec with tests, shown beside an API client listing GET, POST, PUT and DELETE endpoints with a 200 OK response.">
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Flask Library API</h3>
-              <p class="card__meta" data-i18n="p6.meta">Course project · Amirkabir University · 2025</p>
-              <p class="card__desc" data-i18n-html="p6.desc">
-                A REST API for a library — books, users and reservations — built with
+          <div class="work__rest">
+
+            <article class="entry" id="portfolio">
+              <div class="entry__art">
+                <img src="assets/portfolio-site.svg" width="800" height="533"
+                     loading="lazy" decoding="async" data-i18n-alt="p5.alt"
+                     alt="Personal Portfolio Website: a bilingual portfolio built with plain HTML, CSS and JavaScript. Features listed are English and Persian with RTL, light and dark themes, WCAG AA accessibility, and no frameworks, shown beside a browser split between a light left-to-right view and a dark right-to-left view.">
+              </div>
+              <h3 class="entry__title">Personal Portfolio Website</h3>
+              <p class="entry__meta" data-i18n="p5.meta">Personal project, 2026</p>
+              <p class="entry__desc" data-i18n-html="p5.desc">
+                This site. Built from scratch in plain HTML, CSS and JavaScript,
+                without a framework or a build step. Fully bilingual in English and Persian
+                with a right-to-left layout flip, light and dark themes, a token-based
+                design system, and hand-drawn SVG artwork. Every colour pair meets
+                <strong>WCAG AA contrast</strong>, and the page is about 230&nbsp;KB,
+                most of that the typeface.
+              </p>
+              <ul class="chips">
+                <li class="chip">HTML</li>
+                <li class="chip">CSS</li>
+                <li class="chip">JavaScript</li>
+                <li class="chip" data-i18n="web.rtl">RTL &amp; localization</li>
+                <li class="chip" data-i18n="web.a11y">Accessibility (WCAG)</li>
+              </ul>
+              <div class="entry__links">
+                <a class="link" href="https://rohamabootorabian.github.io"
+                   target="_blank" rel="noopener" data-i18n-aria="p5.ariaLive"
+                   aria-label="Open the live portfolio site (opens in a new tab)"
+                   data-i18n="work.live">Live site</a>
+                <a class="link" href="https://github.com/RohamAbootorabian/RohamAbootorabian.github.io"
+                   target="_blank" rel="noopener" data-i18n-aria="p5.aria"
+                   aria-label="View the portfolio source on GitHub (opens in a new tab)"
+                   data-i18n="work.source">Source</a>
+              </div>
+            </article>
+
+            <article class="entry" id="flask-library-api">
+              <div class="entry__art">
+                <img src="assets/flask-library-api.svg" width="800" height="533"
+                     loading="lazy" decoding="async" data-i18n-alt="p6.alt"
+                     alt="Flask Library API: a REST API for a library built with Flask. Features listed are 12 REST endpoints, books, users and reservations, a JSON persistence layer, and an OpenAPI spec with tests, shown beside an API client listing GET, POST, PUT and DELETE endpoints with a 200 OK response.">
+              </div>
+              <h3 class="entry__title">Flask Library API</h3>
+              <p class="entry__meta" data-i18n="p6.meta">Course project at Amirkabir University, 2025</p>
+              <p class="entry__desc" data-i18n-html="p6.desc">
+                A REST API for a library (books, users and reservations), built with
                 Flask across <strong>12 endpoints</strong>, with server-assigned ids,
                 request validation and meaningful status codes on every path. I wrote
                 the persistence layer over JSON, every endpoint body, and the
                 single-page browser UI with live search. Documented with an
                 <strong>OpenAPI spec</strong> and covered by pytest.
               </p>
-              <ul class="tags tags--sm">
-                <li class="tag">Python</li>
-                <li class="tag tag--strong">Flask</li>
-                <li class="tag" data-i18n="tag.rest">REST API</li>
-                <li class="tag">JSON</li>
-                <li class="tag">OpenAPI</li>
-                <li class="tag">pytest</li>
+              <ul class="chips">
+                <li class="chip">Python</li>
+                <li class="chip chip--strong">Flask</li>
+                <li class="chip" data-i18n="tag.rest">REST API</li>
+                <li class="chip">JSON</li>
+                <li class="chip">OpenAPI</li>
+                <li class="chip">pytest</li>
               </ul>
-              <a class="card__link" href="https://github.com/RohamAbootorabian/flask-library-api"
-                 target="_blank" rel="noopener" data-i18n-aria="p6.aria"
-                 aria-label="View Flask Library API on GitHub (opens in a new tab)">
-                <span data-i18n="work.view">View on GitHub</span>
-                <span class="arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
+              <div class="entry__links">
+                <a class="link" href="https://github.com/RohamAbootorabian/flask-library-api"
+                   target="_blank" rel="noopener" data-i18n-aria="p6.aria"
+                   aria-label="View Flask Library API on GitHub (opens in a new tab)"
+                   data-i18n="work.view">View on GitHub</a>
+              </div>
+            </article>
 
-          <article class="card reveal">
-            <div class="card__thumb card__thumb--img">
-              <img src="assets/simple-messenger.svg" width="800" height="533"
-                   loading="lazy" decoding="async" data-i18n-alt="p1.alt"
-                   alt="Simple Messenger: a real-time messaging app built with Python and PyQt. Features listed are sign up and log in, real-time messaging, message history, and modular architecture, shown beside a mockup of the chat interface.">
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Simple Messenger</h3>
-              <p class="card__meta" data-i18n="p1.meta">Team project · Amirkabir University · 2024</p>
-              <p class="card__desc" data-i18n-html="p1.desc">
+            <article class="entry" id="simple-messenger">
+              <div class="entry__art">
+                <img src="assets/simple-messenger.svg" width="800" height="533"
+                     loading="lazy" decoding="async" data-i18n-alt="p1.alt"
+                     alt="Simple Messenger: a real-time messaging app built with Python and PyQt. Features listed are sign up and log in, real-time messaging, message history, and modular architecture, shown beside a mockup of the chat interface.">
+              </div>
+              <h3 class="entry__title">Simple Messenger</h3>
+              <p class="entry__meta" data-i18n="p1.meta">Team project at Amirkabir University, 2024</p>
+              <p class="entry__desc" data-i18n-html="p1.desc">
                 A real-time messaging app in Python combining socket programming,
-                threading, a PyQt5 interface, and SQLite storage — with user
+                threading, a PyQt5 interface, and SQLite storage, with user
                 authentication, concurrent chat, and persistent message history.
                 <strong>My part:</strong> designing and implementing the
                 <code>DatabaseManager</code> layer for users and messages, plus the UI.
               </p>
-              <ul class="tags tags--sm">
-                <li class="tag">Python</li>
-                <li class="tag" data-i18n="tag.sockets">Sockets</li>
-                <li class="tag" data-i18n="tag.threading">Threading</li>
-                <li class="tag">PyQt5</li>
-                <li class="tag">SQLite</li>
+              <ul class="chips">
+                <li class="chip">Python</li>
+                <li class="chip" data-i18n="tag.sockets">Sockets</li>
+                <li class="chip" data-i18n="tag.threading">Threading</li>
+                <li class="chip">PyQt5</li>
+                <li class="chip">SQLite</li>
               </ul>
-              <a class="card__link" href="https://github.com/RohamAbootorabian/Simple-messenger"
-                 target="_blank" rel="noopener" data-i18n-aria="p1.aria"
-                 aria-label="View Simple Messenger on GitHub (opens in a new tab)">
-                <span data-i18n="work.view">View on GitHub</span>
-                <span class="arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
+              <div class="entry__links">
+                <a class="link" href="https://github.com/RohamAbootorabian/Simple-messenger"
+                   target="_blank" rel="noopener" data-i18n-aria="p1.aria"
+                   aria-label="View Simple Messenger on GitHub (opens in a new tab)"
+                   data-i18n="work.view">View on GitHub</a>
+              </div>
+            </article>
 
-          <article class="card reveal">
-            <div class="card__thumb card__thumb--img">
-              <img src="assets/virtual-file-system.svg" width="800" height="533"
-                   loading="lazy" decoding="async" data-i18n-alt="p2.alt"
-                   alt="Virtual File System: a Unix-like file system with a command-line interface. Features listed are Unix-style commands, directory tree structure, absolute and relative paths, and in-place file editing, shown beside a terminal window running mkdir, cd, touch, ls and cat.">
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Virtual File System</h3>
-              <p class="card__meta" data-i18n="p2.meta">Course project · Amirkabir University · 2024</p>
-              <p class="card__desc" data-i18n-html="p2.desc">
+            <article class="entry" id="virtual-file-system">
+              <div class="entry__art">
+                <img src="assets/virtual-file-system.svg" width="800" height="533"
+                     loading="lazy" decoding="async" data-i18n-alt="p2.alt"
+                     alt="Virtual File System: a Unix-like file system with a command-line interface. Features listed are Unix-style commands, directory tree structure, absolute and relative paths, and in-place file editing, shown beside a terminal window running mkdir, cd, touch, ls and cat.">
+              </div>
+              <h3 class="entry__title">Virtual File System</h3>
+              <p class="entry__meta" data-i18n="p2.meta">Course project at Amirkabir University, 2024</p>
+              <p class="entry__desc" data-i18n-html="p2.desc">
                 A Unix-like virtual file system with a command-line interface, built in
                 Python around four core classes (<code>VirtualFileSystem</code>,
                 <code>Directory</code>, <code>File</code>, <code>CommandPrompt</code>).
@@ -491,133 +612,131 @@
                 <code>mv</code>, <code>cd</code>, <code>ls</code> and more, with absolute
                 and relative path resolution and in-place file editing.
               </p>
-              <ul class="tags tags--sm">
-                <li class="tag">Python</li>
-                <li class="tag" data-i18n="skill.oop">OOP</li>
-                <li class="tag">CLI</li>
-                <li class="tag" data-i18n="tag.tree">Tree structures</li>
+              <ul class="chips">
+                <li class="chip">Python</li>
+                <li class="chip" data-i18n="skill.oop">OOP</li>
+                <li class="chip">CLI</li>
+                <li class="chip" data-i18n="tag.tree">Tree structures</li>
               </ul>
-              <a class="card__link" href="https://github.com/RohamAbootorabian/virtual-file-system"
-                 target="_blank" rel="noopener" data-i18n-aria="p2.aria"
-                 aria-label="View Virtual File System on GitHub (opens in a new tab)">
-                <span data-i18n="work.view">View on GitHub</span>
-                <span class="arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
+              <div class="entry__links">
+                <a class="link" href="https://github.com/RohamAbootorabian/virtual-file-system"
+                   target="_blank" rel="noopener" data-i18n-aria="p2.aria"
+                   aria-label="View Virtual File System on GitHub (opens in a new tab)"
+                   data-i18n="work.view">View on GitHub</a>
+              </div>
+            </article>
 
-          <article class="card reveal">
-            <div class="card__thumb card__thumb--img">
-              <img src="assets/smartbank-atm.svg" width="800" height="533"
-                   loading="lazy" decoding="async" data-i18n-alt="p3.alt"
-                   alt="SmartBankATM: a desktop ATM simulator built with Python and PyQt6, in Persian and English. Features listed are balance enquiry, account transfers, form validation, and PIN change and withdrawal, shown beside an ATM screen mockup.">
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">SmartBankATM</h3>
-              <p class="card__meta" data-i18n="p3.meta">Personal project · 2024</p>
-              <p class="card__desc" data-i18n-html="p3.desc">
+            <article class="entry" id="smartbank-atm">
+              <div class="entry__art">
+                <img src="assets/smartbank-atm.svg" width="800" height="533"
+                     loading="lazy" decoding="async" data-i18n-alt="p3.alt"
+                     alt="SmartBankATM: a desktop ATM simulator built with Python and PyQt6, in Persian and English. Features listed are balance enquiry, account transfers, form validation, and PIN change and withdrawal, shown beside an ATM screen mockup.">
+              </div>
+              <h3 class="entry__title">SmartBankATM</h3>
+              <p class="entry__meta" data-i18n="p3.meta">Personal project, 2024</p>
+              <p class="entry__desc" data-i18n-html="p3.desc">
                 An ATM simulator built with Python and PyQt6, featuring a bilingual
                 Persian/English interface. Implements balance enquiry, account-to-account
                 transfers with form validation on card number and available funds,
                 PIN changes, and cash withdrawal.
               </p>
-              <ul class="tags tags--sm">
-                <li class="tag">Python</li>
-                <li class="tag">PyQt6</li>
-                <li class="tag" data-i18n="tag.gui">GUI design</li>
-                <li class="tag" data-i18n="tag.validation">Form validation</li>
+              <ul class="chips">
+                <li class="chip">Python</li>
+                <li class="chip">PyQt6</li>
+                <li class="chip" data-i18n="tag.gui">GUI design</li>
+                <li class="chip" data-i18n="tag.validation">Form validation</li>
               </ul>
-              <a class="card__link" href="https://github.com/RohamAbootorabian/SmartBankATM"
-                 target="_blank" rel="noopener" data-i18n-aria="p3.aria"
-                 aria-label="View SmartBankATM on GitHub (opens in a new tab)">
-                <span data-i18n="work.view">View on GitHub</span>
-                <span class="arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
+              <div class="entry__links">
+                <a class="link" href="https://github.com/RohamAbootorabian/SmartBankATM"
+                   target="_blank" rel="noopener" data-i18n-aria="p3.aria"
+                   aria-label="View SmartBankATM on GitHub (opens in a new tab)"
+                   data-i18n="work.view">View on GitHub</a>
+              </div>
+            </article>
 
-          <article class="card reveal">
-            <div class="card__thumb card__thumb--img">
-              <img src="assets/library-system.svg" width="800" height="533"
-                   loading="lazy" decoding="async" data-i18n-alt="p4.alt"
-                   alt="Library Management System: a role-based library system written in C. Features listed are librarian and student roles, add, edit and delete books, borrow request approval, and persistent file storage, shown beside a book catalogue mockup.">
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Library Management System</h3>
-              <p class="card__meta" data-i18n="p4.meta">Course project · Amirkabir University · 2024</p>
-              <p class="card__desc" data-i18n-html="p4.desc">
+            <article class="entry" id="library-management-system">
+              <div class="entry__art">
+                <img src="assets/library-system.svg" width="800" height="533"
+                     loading="lazy" decoding="async" data-i18n-alt="p4.alt"
+                     alt="Library Management System: a role-based library system written in C. Features listed are librarian and student roles, add, edit and delete books, borrow request approval, and persistent file storage, shown beside a book catalogue mockup.">
+              </div>
+              <h3 class="entry__title">Library Management System</h3>
+              <p class="entry__meta" data-i18n="p4.meta">Course project at Amirkabir University, 2024</p>
+              <p class="entry__desc" data-i18n-html="p4.desc">
                 A role-based library system written in C. Librarians can add, edit,
                 delete and browse books and approve or reject borrow requests; students
                 can search the catalogue and submit requests. All data persists to text
                 files through a custom file I/O layer.
               </p>
-              <ul class="tags tags--sm">
-                <li class="tag">C</li>
-                <li class="tag" data-i18n="tag.fileio">File I/O</li>
-                <li class="tag" data-i18n="tag.roles">Role-based access</li>
+              <ul class="chips">
+                <li class="chip">C</li>
+                <li class="chip" data-i18n="tag.fileio">File I/O</li>
+                <li class="chip" data-i18n="tag.roles">Role-based access</li>
               </ul>
-              <a class="card__link" href="https://github.com/RohamAbootorabian/Library-Management-System"
-                 target="_blank" rel="noopener" data-i18n-aria="p4.aria"
-                 aria-label="View Library Management System on GitHub (opens in a new tab)">
-                <span data-i18n="work.view">View on GitHub</span>
-                <span class="arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
+              <div class="entry__links">
+                <a class="link" href="https://github.com/RohamAbootorabian/Library-Management-System"
+                   target="_blank" rel="noopener" data-i18n-aria="p4.aria"
+                   aria-label="View Library Management System on GitHub (opens in a new tab)"
+                   data-i18n="work.view">View on GitHub</a>
+              </div>
+            </article>
 
+          </div>
         </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section class="section section--alt" id="contact">
-      <div class="container container--narrow">
-        <h2 class="section__title reveal" data-i18n="contact.title">Get in touch</h2>
-        <p class="contact__lead reveal" data-i18n="contact.lead">
-          I'm looking for a software engineering internship and I'm happy to talk about
-          any of the projects above. Email is the best way to reach me.
-        </p>
-        <div class="contact__actions reveal">
-          <a class="btn btn--primary btn--lg" href="mailto:abootorabianamir@gmail.com" dir="ltr">
-            abootorabianamir@gmail.com
-          </a>
+    <section class="section" id="contact">
+      <div class="shell section__grid">
+        <h2 class="section__title" data-i18n="contact.title">Get in touch</h2>
+        <div>
+          <p class="prose" data-i18n="contact.lead">
+            I'm looking for a software engineering internship and I'm happy to talk about
+            any of the projects above. Email is the best way to reach me.
+          </p>
 
-          <!-- download attribute forces a save rather than opening in the
-               browser's PDF viewer, and renames the file sensibly -->
-          <a class="btn btn--ghost btn--lg btn--icon"
-             href="assets/Roham-Abootorabian-Resume.pdf?v=4"
-             download="Roham-Abootorabian-Resume.pdf"
-             data-i18n-aria="contact.resumeAria"
-             aria-label="Download my resume as a PDF">
-            <svg class="btn__icon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"
-                 fill="none" stroke="currentColor" stroke-width="2.1"
-                 stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/>
-            </svg>
-            <span data-i18n="contact.resume">Download resume</span>
-          </a>
+          <!-- The address is set at display size rather than hidden inside a
+               button: it is the one thing on this section anyone needs. -->
+          <a class="mail" href="mailto:abootorabianamir@gmail.com" dir="ltr">abootorabianamir@gmail.com</a>
+
+          <div class="contact__after">
+            <a class="action action--quiet"
+               href="assets/Roham-Abootorabian-Resume.pdf?v=4"
+               download="Roham-Abootorabian-Resume.pdf"
+               data-i18n-aria="contact.resumeAria"
+               aria-label="Download my resume as a PDF">
+              <svg class="action__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"
+                   fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/>
+              </svg>
+              <span data-i18n="contact.resume">Download resume</span>
+            </a>
+            <p class="contact__location" data-i18n="contact.location">Based in Tehran, Iran</p>
+          </div>
+
+          <ul class="socials">
+            <li><a href="https://github.com/RohamAbootorabian" target="_blank" rel="noopener"
+                   data-i18n-aria="social.gh" aria-label="GitHub profile (opens in a new tab)">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/roham-abootorabian" target="_blank" rel="noopener"
+                   data-i18n-aria="social.li" aria-label="LinkedIn profile (opens in a new tab)">LinkedIn</a></li>
+            <li><a href="https://t.me/roham_abt" target="_blank" rel="noopener"
+                   data-i18n-aria="social.tg" aria-label="Telegram (opens in a new tab)"
+                   data-i18n="social.tgLabel">Telegram</a></li>
+          </ul>
         </div>
-        <p class="contact__location reveal" data-i18n="contact.location">Based in Tehran, Iran</p>
-        <ul class="socials reveal">
-          <li><a href="https://github.com/RohamAbootorabian" target="_blank" rel="noopener"
-                 data-i18n-aria="social.gh" aria-label="GitHub profile (opens in a new tab)">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/roham-abootorabian" target="_blank" rel="noopener"
-                 data-i18n-aria="social.li" aria-label="LinkedIn profile (opens in a new tab)">LinkedIn</a></li>
-          <li><a href="https://t.me/roham_abt" target="_blank" rel="noopener"
-                 data-i18n-aria="social.tg" aria-label="Telegram (opens in a new tab)"
-                 data-i18n="social.tgLabel">Telegram</a></li>
-        </ul>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
+    <div class="shell">
       <p data-i18n-html="footer">&copy; <span id="year"></span> Roham Abootorabian. Built from scratch, no frameworks.</p>
     </div>
   </footer>
 
-  <script src="i18n.js?v=10"></script>
-  <script src="script.js?v=10"></script>
+  <script src="i18n.js?v=11"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>

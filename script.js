@@ -60,9 +60,10 @@ function applyLanguage(lang) {
   });
 
   // The theme button's label lives in the same dictionary, so refresh it too,
-  // and restamp the year the footer just overwrote.
+  // and restamp the two values the translated strings just overwrote.
   syncThemeLabel();
   stampYear();
+  stampSystemCount();
 }
 
 langBtn.addEventListener('click', () => {
@@ -106,30 +107,40 @@ function stampYear() {
     : String(now.getFullYear());
 }
 
-/* ---------- Header border appears once you scroll ---------- */
-const header = document.querySelector('.site-header');
-const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+/* ---------- The count in the opening line ----------
+   The headline counts the systems, so it reads the number off the index
+   rather than hardcoding it: adding the eighth project updates the
+   sentence instead of quietly making it a lie. Written as a word, since a
+   numeral in the middle of a display line reads as a statistic. */
+const NUMBER_WORDS = {
+  en: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight',
+       'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen',
+       'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'],
+  fa: ['صفر', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه', 'ده',
+       'یازده', 'دوازده', 'سیزده', 'چهارده', 'پانزده', 'شانزده', 'هفده',
+       'هجده', 'نوزده', 'بیست']
+};
+
+function stampSystemCount() {
+  const el = document.getElementById('systemCount');
+  if (!el) return;
+  const n = document.querySelectorAll('.index__row').length;
+  const lang = currentLang();
+  const words = NUMBER_WORDS[lang];
+
+  // Past the word list, fall back to digits in the page's own numerals
+  el.textContent = words[n] || new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : 'en-US').format(n);
+}
+
+// The opening sentence capitalises the count in English, and Persian has no
+// capitals to set. Handled in CSS rather than by uppercasing the string, so
+// the word the screen reader gets is the word in the dictionary.
+
+/* ---------- Masthead border appears once you scroll ---------- */
+const masthead = document.querySelector('.masthead');
+const onScroll = () => masthead.classList.toggle('is-scrolled', window.scrollY > 8);
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
-
-/* ---------- Fade elements in as they enter the viewport ---------- */
-const revealables = document.querySelectorAll('.reveal');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-if (reducedMotion || !('IntersectionObserver' in window)) {
-  revealables.forEach((el) => el.classList.add('is-visible'));
-} else {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (!entry.isIntersecting) return;
-      entry.target.style.transitionDelay = `${Math.min(i * 60, 240)}ms`;
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-  revealables.forEach((el) => observer.observe(el));
-}
 
 /* ---------- Boot ---------- */
 // The HTML ships in English, so only rewrite the DOM when Persian is active.
@@ -138,4 +149,5 @@ if (currentLang() === 'fa') {
 } else {
   syncThemeLabel();
   stampYear();
+  stampSystemCount();
 }
