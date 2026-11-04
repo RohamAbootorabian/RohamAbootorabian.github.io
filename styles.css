@@ -336,32 +336,16 @@ code {
    receives stays the word in the dictionary. */
 .opening__claim::first-letter { text-transform: uppercase; }
 
-/* Portrait, who he is, and what to do about it, on one line under the
-   name. The photograph is the second thing the eye lands on after the
-   name, which is why the introduction sits beside it rather than
-   somewhere further down the page. */
+/* Who he is on the left, what to do about it on the right, on one line
+   under the name and separated from it by a rule. */
 .opening__intro {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: clamp(var(--space-4), 3vw, var(--space-6));
   align-items: center;
   padding-top: clamp(var(--space-5), 3vw, var(--space-6));
   border-top: 1px solid var(--line);
   margin-bottom: clamp(var(--space-7), 7vw, 80px);
-}
-
-.opening__portrait {
-  width: clamp(72px, 9vw, 104px);
-  /* The width and height attributes on the tag reserve the image's box
-     before it loads. Without height:auto that 400px height wins over the
-     ratio below and the photograph stretches into an ellipse. */
-  height: auto;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  object-fit: cover;
-  /* The same ring the masthead avatar carries, so the two read as one
-     treatment at two sizes. */
-  box-shadow: 0 0 0 1.5px var(--line-strong);
 }
 
 .opening__situation { max-width: 62ch; }
@@ -846,14 +830,13 @@ code {
   /* The margin heading stops earning its column: it moves above the
      content and the section reads as one block. */
   .section__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
-  /* The portrait keeps the text company at the top; the buttons drop to
-     their own line rather than squeezing the paragraph. */
+  /* The buttons drop to their own line rather than squeezing the
+     paragraph into a column too narrow to read. */
   .opening__intro {
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
     row-gap: var(--space-5);
   }
-  .opening__actions { grid-column: 1 / -1; }
   /* Two columns of text need width to stay readable; below this they are
      narrower than the measure, so the paragraph goes back to one. */
   .entry--feature .entry__desc { columns: 1; max-width: 62ch; }
