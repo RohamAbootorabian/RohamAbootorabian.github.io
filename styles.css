@@ -306,22 +306,18 @@ code {
   padding: clamp(var(--space-7), 9vw, var(--space-9)) 0 clamp(var(--space-7), 7vw, 80px);
 }
 
-.opening__head {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: clamp(var(--space-5), 5vw, var(--space-8));
-  /* Both columns start on the same line, so the name sits at the very top
-     of the page rather than being pushed down by the taller column beside
-     it. */
-  align-items: start;
-  margin-bottom: clamp(var(--space-7), 7vw, 80px);
-}
+.opening__head { margin-bottom: clamp(var(--space-6), 4vw, var(--space-7)); }
 
+/* The name is the loudest thing on the site and the only place that
+   boldness is spent. It runs the full measure with nothing beside it,
+   because isolation does as much work as size: a line with nothing to
+   compete against is read first. */
 .opening__name {
-  font-size: clamp(2.25rem, 4.8vw, 3.5rem);
-  font-stretch: 112%;
-  line-height: 1;
-  letter-spacing: -.03em;
+  font-size: clamp(2.5rem, 7.6vw, 5.5rem);
+  font-stretch: 114%;
+  font-weight: 700;
+  line-height: .95;
+  letter-spacing: -.035em;
 }
 
 /* The claim is held apart from the name by size and weight alone. Colouring
@@ -340,13 +336,45 @@ code {
    receives stays the word in the dictionary. */
 .opening__claim::first-letter { text-transform: uppercase; }
 
-.opening__situation p { color: var(--ink-soft); margin-bottom: var(--space-4); }
+/* Portrait, who he is, and what to do about it, on one line under the
+   name. The photograph is the second thing the eye lands on after the
+   name, which is why the introduction sits beside it rather than
+   somewhere further down the page. */
+.opening__intro {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(var(--space-4), 3vw, var(--space-6));
+  align-items: center;
+  padding-top: clamp(var(--space-5), 3vw, var(--space-6));
+  border-top: 1px solid var(--line);
+  margin-bottom: clamp(var(--space-7), 7vw, 80px);
+}
+
+.opening__portrait {
+  width: clamp(72px, 9vw, 104px);
+  /* The width and height attributes on the tag reserve the image's box
+     before it loads. Without height:auto that 400px height wins over the
+     ratio below and the photograph stretches into an ellipse. */
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  /* The same ring the masthead avatar carries, so the two read as one
+     treatment at two sizes. */
+  box-shadow: 0 0 0 1.5px var(--line-strong);
+}
+
+.opening__situation { max-width: 62ch; }
+.opening__situation p { color: var(--ink-soft); margin-bottom: var(--space-3); }
+.opening__situation p:last-child { margin-bottom: 0; }
 
 /* Availability reads as a sentence with a live mark beside it, not as a
    tracked-out capitalised badge. */
 .opening__status {
   display: flex;
-  align-items: center;
+  /* Starts, not centres: when the line wraps on a narrow screen a centred
+     mark floats between the two lines instead of sitting beside the first. */
+  align-items: start;
   gap: var(--space-2);
   color: var(--accent);
   font-weight: 500;
@@ -355,6 +383,7 @@ code {
   content: "";
   width: 7px;
   height: 7px;
+  margin-top: .52em;
   border-radius: 50%;
   background: currentColor;
   flex-shrink: 0;
@@ -365,7 +394,6 @@ code {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3) var(--space-5);
-  margin-top: var(--space-5);
 }
 
 /* ---------- Index of systems ---------- */
@@ -732,22 +760,24 @@ code {
 
 .opening__name,
 .opening__claim,
-.opening__situation,
+.opening__intro,
 .index__row {
   animation: rise 520ms var(--ease) both;
 }
-/* The name lands first, then what it claims, then the evidence */
-.opening__claim { animation-delay: 70ms; }
-.opening__situation { animation-delay: 140ms; }
+/* The name lands first, on its own, then what it claims, then the
+   evidence. The pause in front of everything else is what makes the
+   name read as the thing the page is about. */
+.opening__claim { animation-delay: 110ms; }
+.opening__intro { animation-delay: 190ms; }
 /* The index arrives as a list being read down, a row at a time */
-.index__row:nth-child(1) { animation-delay: 230ms; }
-.index__row:nth-child(2) { animation-delay: 275ms; }
-.index__row:nth-child(3) { animation-delay: 320ms; }
-.index__row:nth-child(4) { animation-delay: 365ms; }
-.index__row:nth-child(5) { animation-delay: 410ms; }
-.index__row:nth-child(6) { animation-delay: 455ms; }
-.index__row:nth-child(7) { animation-delay: 500ms; }
-.index__row:nth-child(n+8) { animation-delay: 545ms; }
+.index__row:nth-child(1) { animation-delay: 290ms; }
+.index__row:nth-child(2) { animation-delay: 335ms; }
+.index__row:nth-child(3) { animation-delay: 380ms; }
+.index__row:nth-child(4) { animation-delay: 425ms; }
+.index__row:nth-child(5) { animation-delay: 470ms; }
+.index__row:nth-child(6) { animation-delay: 515ms; }
+.index__row:nth-child(7) { animation-delay: 560ms; }
+.index__row:nth-child(n+8) { animation-delay: 605ms; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -816,7 +846,14 @@ code {
   /* The margin heading stops earning its column: it moves above the
      content and the section reads as one block. */
   .section__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
-  .opening__head { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  /* The portrait keeps the text company at the top; the buttons drop to
+     their own line rather than squeezing the paragraph. */
+  .opening__intro {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    row-gap: var(--space-5);
+  }
+  .opening__actions { grid-column: 1 / -1; }
   /* Two columns of text need width to stay readable; below this they are
      narrower than the measure, so the paragraph goes back to one. */
   .entry--feature .entry__desc { columns: 1; max-width: 62ch; }
