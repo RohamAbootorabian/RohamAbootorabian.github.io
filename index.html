@@ -159,13 +159,21 @@
     <section class="opening" id="top">
       <div class="shell">
         <div class="opening__head">
-          <!-- The count is stamped in by script.js from the number of rows
-               in the index below, so adding the eighth project updates the
-               headline instead of leaving it wrong. -->
-          <h1 class="opening__claim" data-i18n-html="hero.claim">
-            <span id="systemCount">Seven</span> systems, from the data layer
-            up to the screen.
-          </h1>
+          <div>
+            <!-- The name is the page's heading and the largest thing on it:
+                 whoever lands here should know whose work this is before
+                 they read anything else. It reuses the masthead's key so
+                 the two can never drift apart. -->
+            <h1 class="opening__name" data-i18n="nav.name">Roham Abootorabian</h1>
+
+            <!-- The count is stamped in by script.js from the number of rows
+                 in the index below, so adding the eighth project updates the
+                 line instead of leaving it wrong. -->
+            <p class="opening__claim" data-i18n-html="hero.claim">
+              <span id="systemCount">Seven</span> systems, from the data layer
+              up to the screen.
+            </p>
+          </div>
 
           <div class="opening__situation">
             <p data-i18n="hero.lead">
