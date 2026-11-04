@@ -626,16 +626,18 @@ code {
 .entry .chips { margin: var(--space-4) 0 var(--space-2); }
 .entry__links { display: flex; flex-wrap: wrap; gap: var(--space-5); }
 
-/* The current project: artwork and text side by side, both larger. */
-.entry--feature {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: clamp(var(--space-5), 4vw, var(--space-7));
-  align-items: start;
-}
-.entry--feature .entry__art { margin-bottom: 0; }
+/* The current project runs the full width of the column: the artwork across
+   the top, then the description set in two columns beneath it. Beside the
+   artwork the same paragraph left a tall empty block under the picture, and
+   across the full width on one line it would run far past a readable
+   measure. Two columns solve both. */
 .entry--feature .entry__title { font-size: clamp(1.5rem, 2.6vw, 2rem); }
-.entry--feature .entry__desc { font-size: 1rem; }
+.entry--feature .entry__desc {
+  font-size: 1rem;
+  max-width: none;
+  columns: 2;
+  column-gap: clamp(var(--space-6), 4vw, var(--space-7));
+}
 
 /* The finished work, two across where there is room */
 .work__rest {
@@ -797,8 +799,9 @@ code {
      content and the section reads as one block. */
   .section__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
   .opening__head { grid-template-columns: minmax(0, 1fr); align-items: start; }
-  .entry--feature { grid-template-columns: minmax(0, 1fr); }
-  .entry--feature .entry__art { margin-bottom: var(--space-5); }
+  /* Two columns of text need width to stay readable; below this they are
+     narrower than the measure, so the paragraph goes back to one. */
+  .entry--feature .entry__desc { columns: 1; max-width: 62ch; }
 }
 
 @media (max-width: 800px) {
