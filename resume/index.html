@@ -226,14 +226,23 @@
     margin: 0;
   }
   .proj__name .lat { font-stretch: 100%; }
+  /* An inline box with a border sits on the text baseline, so the
+     border's lower edge hung below the title and the label read as
+     dropped. inline-block with its own short line box, centred on the
+     title's middle, keeps the box inside the title's height. */
   .proj__flag {
-    font-size: 7.4pt;
+    display: inline-block;
+    vertical-align: middle;
+    position: relative;
+    top: -.5pt;
+    font-size: 7.2pt;
     font-weight: 600;
+    line-height: 1.45;
     color: #9a5b00;
     border: .6pt solid #e0b770;
     border-radius: 2pt;
-    padding: 0 3pt;
-    margin-inline-start: var(--s2);
+    padding: 0 4pt;
+    margin-inline-start: 5pt;
     white-space: nowrap;
   }
   .proj__when { font-size: 8.4pt; color: var(--ink-faint); white-space: nowrap; }
