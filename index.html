@@ -62,7 +62,7 @@
     ],
     "knowsAbout": [
       "Python", "Flask", "REST APIs", "Object-oriented programming",
-      "PyQt", "SQL", "C", "JavaScript", "Web accessibility",
+      "PyQt", "SQL", "C", "JavaScript", "Swift", "Web accessibility",
       "AI-assisted development", "Large language models"
     ],
     "alumniOf": {
@@ -170,7 +170,7 @@
                in the index below, so adding the eighth project updates the
                line instead of leaving it wrong. -->
           <p class="opening__claim" data-i18n-html="hero.claim">
-            <span id="systemCount">Seven</span> systems, from the data layer
+            <span id="systemCount">Eight</span> systems, from the data layer
             up to the screen.
           </p>
         </div>
@@ -220,6 +220,19 @@
                 <li class="layer layer--on"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
                 <li class="layer layer--on"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
                 <li class="layer layer--on"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+              </ul>
+            </a>
+          </li>
+
+          <li class="index__row">
+            <a class="index__link" href="#phonekeys">
+              <span class="index__name">PhoneKeys</span>
+              <span class="flag" data-i18n="work.wip">In development</span>
+              <span class="index__leader" aria-hidden="true"></span>
+              <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
+                <li class="layer layer--on"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+                <li class="layer layer--on"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+                <li class="layer"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.off">not covered</span>)</span></li>
               </ul>
             </a>
           </li>
@@ -444,6 +457,7 @@
             <ul class="chips spec__value">
               <li class="chip chip--strong">Python</li>
               <li class="chip chip--strong">JavaScript</li>
+              <li class="chip">Swift</li>
               <li class="chip">C</li>
               <li class="chip">C++</li>
               <li class="chip">HTML</li>
@@ -502,6 +516,46 @@
                 <a class="link" href="https://github.com/RohamAbootorabian/calorie-count"
                    target="_blank" rel="noopener" data-i18n-aria="p7.aria"
                    aria-label="View Calorie Counter on GitHub (opens in a new tab)"
+                   data-i18n="work.view">View on GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="entry entry--feature" id="phonekeys">
+            <div class="entry__art">
+              <img src="assets/phonekeys.svg" width="800" height="533"
+                   loading="lazy" decoding="async" data-i18n-alt="p8.alt"
+                   alt="PhoneKeys: an iPhone used as a live keyboard for a Mac. Features listed are types straight onto the Mac, Persian and English, paired by QR code, and encrypted on the local network, shown beside a phone keyboard sending text to a laptop screen.">
+            </div>
+            <div>
+              <h3 class="entry__title">
+                PhoneKeys
+                <span class="flag" data-i18n="work.wip">In development</span>
+              </h3>
+              <p class="entry__meta" data-i18n="p8.meta">Personal project, 2026</p>
+              <p class="entry__desc" data-i18n-html="p8.desc">
+                An iPhone used as a live keyboard for a Mac: type on the phone and the
+                text lands on the laptop as you go. Swift on both sides, with SwiftUI
+                for the phone app and the Mac menu bar agent, and a shared package
+                holding the protocol between them. <strong>The Mac never switches
+                keyboard layout.</strong> Text arrives as Unicode through
+                <code>CGEventKeyboardSetUnicodeString</code>, so Persian and English
+                both type correctly whatever the Mac is set to. The two devices find
+                each other over Bonjour and talk on a TLS connection keyed by a QR
+                code scanned at pairing. The shared package has 51 tests.
+              </p>
+              <ul class="chips">
+                <li class="chip">Swift</li>
+                <li class="chip">SwiftUI</li>
+                <li class="chip">iOS</li>
+                <li class="chip">macOS</li>
+                <li class="chip">Bonjour</li>
+                <li class="chip" data-i18n="tag.localnet">Local networking</li>
+              </ul>
+              <div class="entry__links">
+                <a class="link" href="https://github.com/RohamAbootorabian/PhoneKeys"
+                   target="_blank" rel="noopener" data-i18n-aria="p8.aria"
+                   aria-label="View PhoneKeys on GitHub (opens in a new tab)"
                    data-i18n="work.view">View on GitHub</a>
               </div>
             </div>

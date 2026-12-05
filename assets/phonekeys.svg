@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 533" width="800" height="533" role="img" aria-labelledby="t d">
+  <title id="t">PhoneKeys</title>
+  <desc id="d">PhoneKeys: an iPhone used as a live keyboard for a Mac. Features: types straight onto the Mac, Persian and English, paired by QR code, and encrypted over the local network. Shown beside a phone keyboard sending text to a laptop screen.</desc>
+
+  <style>
+    .bg    { fill: #eef1f5; }
+    .h1    { font: 700 50px "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #1d3a6b; letter-spacing: .5px; }
+    .lead  { font: 400 21px "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #2b3440; }
+    .item  { font: 400 22px "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #2b3440; }
+    .key   { font: 600 15px "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #2b3440; }
+    .typed { font: 400 19px "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #2b3440; }
+    .blue  { fill: #4a6fbf; }
+    .navy  { fill: #2f5596; }
+  </style>
+
+  <rect class="bg" width="800" height="533"/>
+
+  <!-- Title -->
+  <text class="h1" x="56" y="88">PHONEKEYS</text>
+
+  <!-- Phone-to-laptop icon. Kept narrow: the lead copy sits beside it and
+       the laptop mockup starts at x=452, so a wider icon pushes the text
+       into the mockup and clips it. -->
+  <g transform="translate(56,124)">
+    <rect x="0" y="4" width="26" height="44" rx="5" class="navy"/>
+    <rect x="5" y="10" width="16" height="26" rx="2" fill="#ffffff"/>
+    <path d="M34 26 h16" fill="none" stroke="#4a6fbf" stroke-width="5" stroke-linecap="round"/>
+    <path d="M44 19 l8 7 l-8 7" fill="none" stroke="#4a6fbf" stroke-width="5"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="60" y="8" width="44" height="30" rx="4" class="navy"/>
+    <rect x="65" y="13" width="34" height="20" rx="2" fill="#ffffff"/>
+    <rect x="54" y="40" width="56" height="6" rx="3" class="blue"/>
+  </g>
+
+  <!-- Lead copy -->
+  <text class="lead" x="180" y="142">Use your iPhone as a live</text>
+  <text class="lead" x="180" y="170">keyboard for your Mac</text>
+
+  <!-- Feature list -->
+  <g>
+    <circle cx="66" cy="264" r="6" class="blue"/><text class="item" x="90" y="272">Types straight onto the Mac</text>
+    <circle cx="66" cy="312" r="6" class="blue"/><text class="item" x="90" y="320">Persian and English</text>
+    <circle cx="66" cy="360" r="6" class="blue"/><text class="item" x="90" y="368">Paired by QR code</text>
+    <circle cx="66" cy="408" r="6" class="blue"/><text class="item" x="90" y="416">Encrypted on the local network</text>
+  </g>
+
+  <!-- Laptop showing the text as it arrives -->
+  <g transform="translate(452,112)">
+    <rect x="0" y="0" width="296" height="186" rx="12" fill="#ffffff" stroke="#4a6fbf" stroke-width="7"/>
+    <!-- a text document with a caret part-way through a line -->
+    <rect x="26" y="30" width="180" height="14" rx="7" fill="#e0e5ed"/>
+    <rect x="26" y="60" width="226" height="14" rx="7" fill="#e0e5ed"/>
+    <text class="typed" x="26" y="112">salam</text>
+    <rect x="92" y="94" width="3" height="24" fill="#2f5596"/>
+    <rect x="26" y="136" width="128" height="14" rx="7" fill="#eef1f5"/>
+    <!-- stand -->
+    <rect x="-16" y="192" width="328" height="10" rx="5" class="navy"/>
+  </g>
+
+  <!-- Phone with the keyboard up, overlapping the laptop's lower edge so the
+       two read as one path rather than two separate objects -->
+  <g transform="translate(486,316)">
+    <rect x="0" y="0" width="150" height="196" rx="18" class="navy"/>
+    <rect x="8" y="10" width="134" height="176" rx="12" fill="#ffffff"/>
+
+    <!-- what was typed, echoed on the phone -->
+    <rect x="18" y="22" width="78" height="12" rx="6" fill="#e0e5ed"/>
+
+    <!-- three keyboard rows -->
+    <g>
+      <rect x="18" y="52" width="24" height="26" rx="5" fill="#e8ecf3"/>
+      <rect x="48" y="52" width="24" height="26" rx="5" fill="#e8ecf3"/>
+      <rect x="78" y="52" width="24" height="26" rx="5" fill="#e8ecf3"/>
+      <rect x="108" y="52" width="24" height="26" rx="5" fill="#e8ecf3"/>
+
+      <rect x="18" y="86" width="24" height="26" rx="5" fill="#e8ecf3"/>
+      <rect x="48" y="86" width="24" height="26" rx="5" class="blue"/>
+      <rect x="78" y="86" width="24" height="26" rx="5" fill="#e8ecf3"/>
+      <rect x="108" y="86" width="24" height="26" rx="5" fill="#e8ecf3"/>
+
+      <rect x="18" y="120" width="24" height="26" rx="5" fill="#e8ecf3"/>
+      <rect x="48" y="120" width="24" height="26" rx="5" fill="#e8ecf3"/>
+      <rect x="78" y="120" width="24" height="26" rx="5" fill="#e8ecf3"/>
+      <rect x="108" y="120" width="24" height="26" rx="5" fill="#e8ecf3"/>
+    </g>
+
+    <!-- space bar -->
+    <rect x="18" y="154" width="114" height="22" rx="6" fill="#e8ecf3"/>
+
+    <!-- the letter leaving the phone, on its way to the laptop above -->
+    <text class="key" x="60" y="104" text-anchor="middle" fill="#ffffff">m</text>
+  </g>
+
+</svg>

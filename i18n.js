@@ -27,7 +27,7 @@ const TRANSLATIONS = {
     'theme.toDark': 'Switch to dark theme',
     'theme.toLight': 'Switch to light theme',
 
-    'hero.claim': '<span id="systemCount">Seven</span> systems, from the data layer up to the screen.',
+    'hero.claim': '<span id="systemCount">Eight</span> systems, from the data layer up to the screen.',
     'hero.lead': 'Third-year Computer Science student at Amirkabir University of Technology (Tehran Polytechnic), GPA 18/20. I build small systems the whole way down: the data they store, the logic over it, and the interface someone actually uses.',
     'hero.status': 'Open to software engineering internships',
     'hero.email': 'Email me',
@@ -83,6 +83,11 @@ const TRANSLATIONS = {
     'work.source': 'Source',
     'work.wip': 'In development',
 
+    'p8.meta': 'Personal project, 2026',
+    'p8.desc': 'An iPhone used as a live keyboard for a Mac: type on the phone and the text lands on the laptop as you go. Swift on both sides, with SwiftUI for the phone app and the Mac menu bar agent, and a shared package holding the protocol between them. <strong>The Mac never switches keyboard layout.</strong> Text arrives as Unicode through <code>CGEventKeyboardSetUnicodeString</code>, so Persian and English both type correctly whatever the Mac is set to. The two devices find each other over Bonjour and talk on a TLS connection keyed by a QR code scanned at pairing. The shared package has 51 tests.',
+    'p8.aria': 'View PhoneKeys on GitHub (opens in a new tab)',
+    'p8.alt': 'PhoneKeys: an iPhone used as a live keyboard for a Mac. Features listed are types straight onto the Mac, Persian and English, paired by QR code, and encrypted on the local network, shown beside a phone keyboard sending text to a laptop screen.',
+
     'p7.meta': 'Personal project, built with Claude, 2026',
     'p7.desc': 'A mobile app that turns a photo of a meal into calories, macros and a food-quality score. Expo and TypeScript on the phone; Supabase Postgres, Auth, Storage and Edge Functions behind it, with row-level security and six migrations. <strong>The phone never calls the AI provider.</strong> The photo goes to an Edge Function that calls a vision model and returns validated JSON, so the key stays off the device. Built alongside Claude: every feature starts as a written plan, passes an adversarial review, and only then gets built.',
     'p7.aria': 'View Calorie Counter on GitHub (opens in a new tab)',
@@ -109,6 +114,7 @@ const TRANSLATIONS = {
     'tag.docs': 'Documentation',
     'tag.aireview': 'AI code review',
     'tag.aivision': 'AI vision',
+    'tag.localnet': 'Local networking',
     'tag.prompting': 'Prompt design',
     'tag.threading': 'Threading',
     'tag.tree': 'Tree structures',
@@ -167,7 +173,7 @@ const TRANSLATIONS = {
     'theme.toDark': 'تغییر به حالت تاریک',
     'theme.toLight': 'تغییر به حالت روشن',
 
-    'hero.claim': '<span id="systemCount">هفت</span> سیستم، از لایه‌ی داده تا رابط کاربری.',
+    'hero.claim': '<span id="systemCount">هشت</span> سیستم، از لایه‌ی داده تا رابط کاربری.',
     'hero.lead': 'دانشجوی سال سوم علوم کامپیوتر دانشگاه صنعتی امیرکبیر (پلی‌تکنیک تهران) با معدل ۱۸. سیستم‌های کوچک را کامل می‌سازم: داده‌ای که نگه می‌دارند، منطقی که روی آن می‌نشیند، و رابطی که کاربر واقعاً با آن کار می‌کند.',
     'hero.status': 'آماده‌ی همکاری به‌عنوان کارآموز مهندسی نرم‌افزار',
     'hero.email': 'ارسال ایمیل',
@@ -223,6 +229,11 @@ const TRANSLATIONS = {
     'work.source': 'سورس‌کد',
     'work.wip': 'در حال توسعه',
 
+    'p8.meta': 'پروژه‌ی شخصی، ۱۴۰۵',
+    'p8.desc': 'آیفون به‌عنوان کیبورد زنده‌ی مک: روی گوشی تایپ می‌کنی و متن همان لحظه روی لپ‌تاپ می‌نشیند. هر دو طرف با Swift نوشته شده، با SwiftUI برای اپ گوشی و ایجنت نوار منوی مک، و یک پکیج مشترک که پروتکل بین آن دو را نگه می‌دارد. <strong>مک هیچ‌وقت چیدمان کیبوردش را عوض نمی‌کند.</strong> متن به شکل یونیکد و از راه <code>CGEventKeyboardSetUnicodeString</code> می‌رسد، پس فارسی و انگلیسی هر دو درست تایپ می‌شوند، فارغ از اینکه مک روی چه زبانی باشد. دو دستگاه همدیگر را با Bonjour پیدا می‌کنند و روی یک اتصال TLS حرف می‌زنند که کلیدش از یک QR هنگام جفت‌شدن خوانده می‌شود. پکیج مشترک ۵۱ تست دارد.',
+    'p8.aria': 'مشاهده‌ی PhoneKeys در GitHub (در تب جدید باز می‌شود)',
+    'p8.alt': 'PhoneKeys: آیفونی که به‌عنوان کیبورد زنده‌ی مک به کار می‌رود. قابلیت‌های فهرست‌شده: تایپ مستقیم روی مک، فارسی و انگلیسی، جفت‌شدن با کد QR، و رمزنگاری روی شبکه‌ی محلی، در کنار کیبورد گوشی که متن را به صفحه‌ی لپ‌تاپ می‌فرستد.',
+
     'p7.meta': 'پروژه‌ی شخصی، ساخته‌شده همراه با Claude، ۱۴۰۵',
     'p7.desc': 'یک اپلیکیشن موبایل که از روی عکس غذا، کالری، درشت‌مغذی‌ها و امتیاز کیفیت غذا را برمی‌گرداند. سمت گوشی با Expo و TypeScript؛ پشت آن Supabase با Postgres، احراز هویت، فضای ذخیره‌سازی و Edge Function، به‌همراه امنیت سطح‌سطر و شش مهاجرت پایگاه‌داده. <strong>گوشی هیچ‌وقت مستقیم با سرویس هوش مصنوعی حرف نمی‌زند.</strong> عکس به یک Edge Function می‌رود، آنجا مدل تصویری فراخوانی می‌شود و JSON اعتبارسنجی‌شده برمی‌گردد، پس کلید API روی دستگاه قرار نمی‌گیرد. همراه با Claude ساخته شده: هر قابلیت اول به شکل یک پلن نوشته می‌شود، از یک بازبینی سخت‌گیرانه عبور می‌کند، و تازه بعد پیاده‌سازی می‌شود.',
     'p7.aria': 'مشاهده‌ی Calorie Counter در GitHub (در تب جدید باز می‌شود)',
@@ -249,6 +260,7 @@ const TRANSLATIONS = {
     'tag.docs': 'مستندسازی',
     'tag.aireview': 'مرور کد با هوش مصنوعی',
     'tag.aivision': 'بینایی ماشین',
+    'tag.localnet': 'شبکه‌ی محلی',
     'tag.prompting': 'طراحی پرامپت',
     'tag.threading': 'Threading',
     'tag.tree': 'ساختار درختی',
