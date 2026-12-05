@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "playwright-core": "^1.65.2"
+  },
+  "scripts": {
+    "resume": "node tools/build-resume.mjs"
+  },
+  "private": true
+}

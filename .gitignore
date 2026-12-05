@@ -3,3 +3,11 @@
 .Spotlight-V100
 .Trashes
 Thumbs.db
+
+# Only used to print the resume to PDF. The site itself still has no build
+# step: everything it serves is committed as it is served.
+node_modules/
+package-lock.json
+
+# Local agent skills, not part of the site.
+.claude/
