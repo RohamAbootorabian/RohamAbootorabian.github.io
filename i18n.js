@@ -74,6 +74,8 @@ const TRANSLATIONS = {
     'web.tokens': 'Design systems',
     'skill.oop': 'OOP',
     'skill.socket': 'Socket programming',
+    'skill.discovery': 'Service discovery (Bonjour)',
+    'skill.tls': 'TLS & key exchange',
     'skill.thread': 'Threading',
     'skill.ai': 'AI / Machine learning',
 
@@ -220,6 +222,8 @@ const TRANSLATIONS = {
     'web.tokens': 'سیستم طراحی',
     'skill.oop': 'برنامه‌نویسی شیءگرا',
     'skill.socket': 'سوکت‌نویسی',
+    'skill.discovery': 'کشف سرویس (Bonjour)',
+    'skill.tls': 'TLS و تبادل کلید',
     'skill.thread': 'Threading',
     'skill.ai': 'هوش مصنوعی / یادگیری ماشین',
 
