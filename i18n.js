@@ -29,7 +29,7 @@ const TRANSLATIONS = {
 
     'hero.claim': '<span id="systemCount">Eight</span> systems, from the data layer up to the screen.',
     'hero.lead': 'Third-year Computer Science student at Amirkabir University of Technology (Tehran Polytechnic), GPA 18/20. I build small systems the whole way down: the data they store, the logic over it, and the interface someone actually uses.',
-    'hero.status': 'Open to software engineering internships',
+    'hero.status': 'Open to computer engineering internships',
     'hero.email': 'Email me',
 
     'index.title': 'The systems on this page',
@@ -146,7 +146,7 @@ const TRANSLATIONS = {
     'p4.alt': 'Library Management System: a role-based library system written in C. Features listed are librarian and student roles, add, edit and delete books, borrow request approval, and persistent file storage, shown beside a book catalogue mockup.',
 
     'contact.title': 'Get in touch',
-    'contact.lead': 'I\'m looking for a software engineering internship and I\'m happy to talk about any of the projects above. Email is the best way to reach me.',
+    'contact.lead': 'I\'m looking for a computer engineering internship and I\'m happy to talk about any of the projects above. Email is the best way to reach me.',
     'contact.resume': 'Download resume',
     'contact.resumeAria': 'Download my resume as a PDF',
     'contact.location': 'Based in Tehran, Iran',
@@ -177,7 +177,7 @@ const TRANSLATIONS = {
 
     'hero.claim': '<span id="systemCount">هشت</span> سیستم، از لایه‌ی داده تا رابط کاربری.',
     'hero.lead': 'دانشجوی سال سوم علوم کامپیوتر دانشگاه صنعتی امیرکبیر (پلی‌تکنیک تهران) با معدل ۱۸. سیستم‌های کوچک را کامل می‌سازم: داده‌ای که نگه می‌دارند، منطقی که روی آن می‌نشیند، و رابطی که کاربر واقعاً با آن کار می‌کند.',
-    'hero.status': 'آماده‌ی همکاری به‌عنوان کارآموز مهندسی نرم‌افزار',
+    'hero.status': 'آماده‌ی همکاری به‌عنوان کارآموز مهندسی کامپیوتر',
     'hero.email': 'ارسال ایمیل',
 
     'index.title': 'سیستم‌های این صفحه',
@@ -294,7 +294,7 @@ const TRANSLATIONS = {
     'p4.alt': 'Library Management System: سیستم مدیریت کتابخانه‌ی مبتنی بر نقش، نوشته‌شده به زبان C. قابلیت‌های فهرست‌شده: نقش‌های کتابدار و دانشجو، افزودن و ویرایش و حذف کتاب، تأیید درخواست امانت و ذخیره‌سازی پایدار در فایل، در کنار نمایی از فهرست کتاب‌ها.',
 
     'contact.title': 'تماس با من',
-    'contact.lead': 'دنبال یک فرصت کارآموزی در مهندسی نرم‌افزار هستم و با کمال میل درباره‌ی هر کدام از پروژه‌های بالا صحبت می‌کنم. بهترین راه ارتباط، ایمیل است.',
+    'contact.lead': 'دنبال یک فرصت کارآموزی در مهندسی کامپیوتر هستم و با کمال میل درباره‌ی هر کدام از پروژه‌های بالا صحبت می‌کنم. بهترین راه ارتباط، ایمیل است.',
     'contact.resume': 'دانلود رزومه',
     'contact.resumeAria': 'دانلود رزومه با فرمت PDF',
     'contact.location': 'ساکن تهران، ایران',
