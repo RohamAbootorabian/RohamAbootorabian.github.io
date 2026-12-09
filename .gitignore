@@ -11,3 +11,8 @@ package-lock.json
 
 # Local agent skills, not part of the site.
 .claude/
+
+# Resume variants tailored to a single application. They stay on this machine;
+# only resume/index.html and the PDF built from it are published.
+resume/*-Irancell.pdf
+resume/irancell-*.html
