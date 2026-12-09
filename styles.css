@@ -389,18 +389,29 @@ code {
   padding-top: var(--space-5);
 }
 
-.index__row { margin-bottom: var(--space-4); }
-.index__row:last-child { margin-bottom: 0; }
-
 /* A leader joins each name to the layers it covers, the way a table of
    contents joins a chapter to its page. It replaces a row of boxes: the
    relationship is the information, so the line carries it. */
-.index__link {
+.index__row {
+  position: relative;
   display: flex;
   align-items: baseline;
   gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.index__row:last-child { margin-bottom: 0; }
+
+/* The link wraps the name only, so a screen reader announces "Calorie
+   Counter, link" rather than the name, the flag and every layer. The
+   ::after stretches it over the whole row so the row still clicks. */
+.index__link {
   text-decoration: none;
   color: var(--ink);
+}
+.index__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 .index__name {
   font-size: clamp(1.25rem, 2.5vw, 1.75rem);
@@ -410,7 +421,7 @@ code {
   border-bottom: 1px solid transparent;
   transition: border-color var(--dur-fast) var(--ease);
 }
-.index__link:hover .index__name { border-bottom-color: var(--ink); }
+.index__row:hover .index__name { border-bottom-color: var(--ink); }
 
 /* Pinned to the bottom of the row and lifted by roughly the descent of the
    name beside it, which lands the rule on the shared baseline. Anchoring an
@@ -423,7 +434,7 @@ code {
   border-bottom: 1px solid var(--line);
   transition: border-color var(--dur-fast) var(--ease);
 }
-.index__link:hover .index__leader { border-bottom-color: var(--line-strong); }
+.index__row:hover .index__leader { border-bottom-color: var(--line-strong); }
 
 /* The one place saffron is spent on the whole page */
 .flag {
@@ -804,19 +815,18 @@ code {
    that keep them in line are narrower too. */
 [lang="fa"] .layer { min-width: 4.6em; }
 
-/* The masthead keeps its LTR order via dir="ltr" on the bar, but the
-   labels are Persian, so they take the Persian face like everything
-   else. Line height is held at the Latin value to keep the bar the
-   same height in both languages. */
+/* The masthead mirrors with the page in Persian. Line height is held at
+   the Latin value so the bar stays the same height in both languages. */
 [lang="fa"] .masthead__nav { line-height: 1.6; }
 [lang="fa"] .masthead__name { font-stretch: normal; }
 
 /* Latin runs inside Persian text (email, code, library names) stay LTR */
 [dir="rtl"] code,
 [dir="rtl"] .chip,
-[dir="rtl"] .layer,
-[dir="rtl"] .entry__title { unicode-bidi: isolate; }
-[dir="rtl"] .entry__title { direction: ltr; justify-content: flex-end; }
+[dir="rtl"] .layer { unicode-bidi: isolate; }
+/* Project names are always Latin. The title row itself stays RTL so the
+   name sits on the right edge and the flag follows it to the left. */
+[dir="rtl"] .entry__name { direction: ltr; unicode-bidi: isolate; }
 /* The leader hangs from the baseline on both sides, but the email address
    is Latin and must not be reordered by the surrounding RTL paragraph. */
 [dir="rtl"] .mail { direction: ltr; }
@@ -862,7 +872,7 @@ code {
 
   /* The leader needs room to read as a line; on a phone the layers move
      to their own row underneath the name instead. */
-  .index__link { flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
+  .index__row { flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
   .index__leader { display: none; }
   .layers { width: 100%; }
 

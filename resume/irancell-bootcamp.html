@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<!--
+  A variant of resume/index.html for one application: the Irancell Academy
+  vibe-coding bootcamp ("از ایده تا MVP", Azar to Bahman 1405). It leads with
+  Calorie Counter and the AI-assisted way it is built, because that is what the
+  bootcamp teaches. Same stylesheet as the main resume; only the content and two
+  small rules below differ. Not linked from the site.
+
+  Sized for A4. Everything here is set in print units so what the browser shows
+  is what the PDF gets.
+-->
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رزومه — روهام ابوترابیان · بوت‌کمپ وایب‌کدینگ ایرانسل</title>
+<meta name="description" content="رزومه‌ی روهام ابوترابیان، دانشجوی علوم کامپیوتر دانشگاه صنعتی امیرکبیر، به دنبال کارآموزی مهندسی کامپیوتر.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+
+<style>
+  /* The same two faces the site uses, loaded from the same files. */
+  @font-face {
+    font-family: 'Archivo';
+    font-style: normal;
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-display: block;
+    src: url('../assets/fonts/archivo-latin.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Vazirmatn';
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url('../assets/fonts/vazirmatn-arabic-400.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Vazirmatn';
+    font-style: normal;
+    font-weight: 500;
+    font-display: block;
+    src: url('../assets/fonts/vazirmatn-arabic-500.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Vazirmatn';
+    font-style: normal;
+    font-weight: 600;
+    font-display: block;
+    src: url('../assets/fonts/vazirmatn-arabic-600.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Vazirmatn';
+    font-style: normal;
+    font-weight: 700;
+    font-display: block;
+    src: url('../assets/fonts/vazirmatn-arabic-700.woff2') format('woff2');
+  }
+
+  :root {
+    --ink:       #16181d;
+    --ink-soft:  #4d5461;
+    --ink-faint: #767d8b;
+    --accent:    #2f4fd4;
+    --line:      #d7dbe2;
+    --line-soft: #e8eaef;
+
+    /* A 2pt rhythm. Print is unforgiving about half-millimetre drift, so
+       every vertical value below comes off this scale. */
+    --s1: 2pt;  --s2: 4pt;  --s3: 6pt;  --s4: 9pt;
+    --s5: 13pt; --s6: 18pt; --s7: 24pt;
+  }
+
+  @page {
+    size: A4;
+    /* The header block carries its own air, so the page margin only has to
+       keep text off the trim edge. */
+    margin: 13mm 14mm 12mm;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { background: #f1f2f5; }
+
+  body {
+    margin: 0;
+    font-family: 'Vazirmatn', system-ui, sans-serif;
+    font-size: 9.1pt;
+    line-height: 1.65;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Latin runs inside Persian prose: product names, APIs, commands. Setting
+     them in Archivo rather than letting Vazirmatn's Latin stand in keeps the
+     two scripts at the same optical weight. */
+  .lat { font-family: 'Archivo', system-ui, sans-serif; font-stretch: 100%; }
+
+  code {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: .92em;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+
+  /* On screen the sheet floats on a grey desk. In print it is the page. */
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 10mm auto;
+    padding: 13mm 14mm 12mm;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(20, 24, 34, .08), 0 14px 40px rgba(20, 24, 34, .10);
+  }
+
+  /* ---------- Header ---------- */
+  .head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--s6);
+    padding-bottom: var(--s4);
+    border-bottom: 1.6pt solid var(--ink);
+  }
+
+  .head__name {
+    font-size: 23pt;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+  .head__role {
+    font-size: 10pt;
+    font-weight: 500;
+    color: var(--accent);
+    margin: var(--s1) 0 0;
+  }
+
+  /* Contact lines sit flush left against the name, each one its own row so
+     nothing has to be read across a separator. */
+  .head__contact {
+    display: grid;
+    gap: 1.5pt;
+    font-size: 8.3pt;
+    color: var(--ink-soft);
+    text-align: left;
+    direction: ltr;
+    white-space: nowrap;
+  }
+  .head__contact a { color: var(--ink-soft); }
+  .head__contact .lat { letter-spacing: .005em; }
+
+  /* ---------- Sections ---------- */
+  .section { margin-top: var(--s6); }
+  .section:first-of-type { margin-top: var(--s5); }
+
+  .section__title {
+    font-size: 8.4pt;
+    font-weight: 700;
+    letter-spacing: .06em;
+    color: var(--accent);
+    margin: 0 0 var(--s3);
+    padding-bottom: var(--s1);
+    border-bottom: .6pt solid var(--line);
+  }
+
+  .summary { margin: 0; color: var(--ink-soft); }
+  .summary p { margin: 0 0 var(--s2); }
+  .summary p:last-child { margin-bottom: 0; }
+
+  /* ---------- Education ---------- */
+  .edu__line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s4);
+  }
+  .edu__degree { font-weight: 700; font-size: 10pt; margin: 0; }
+  .edu__when { font-size: 8.4pt; color: var(--ink-faint); white-space: nowrap; }
+  .edu__where { margin: var(--s1) 0 0; color: var(--ink-soft); }
+  .edu__courses { margin: var(--s2) 0 0; color: var(--ink-soft); font-size: 8.6pt; }
+  .edu__courses b { font-weight: 600; color: var(--ink); }
+
+  /* ---------- Skills ----------
+     Grouped by what the work is. The percentage bars the old resume carried
+     are gone on purpose: "Python 80%" is a number with no scale behind it,
+     and a reader who knows the field reads it as decoration. */
+  .skills {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: var(--s2) var(--s4);
+    margin: 0;
+  }
+  .skills dt {
+    font-weight: 600;
+    font-size: 8.6pt;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .skills dd { margin: 0; color: var(--ink-soft); font-size: 8.8pt; }
+
+  /* ---------- Projects ---------- */
+  .proj {
+    margin-top: var(--s4);
+    /* Never split an entry across the page break: a heading stranded at the
+       foot of page one with its body on page two is the usual way a
+       print stylesheet gives itself away. */
+    break-inside: avoid;
+  }
+  .proj:first-of-type { margin-top: 0; }
+
+  .proj__line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s4);
+  }
+  .proj__name {
+    font-size: 9.8pt;
+    font-weight: 700;
+    margin: 0;
+  }
+  .proj__name .lat { font-stretch: 100%; }
+  /* An inline box with a border sits on the text baseline, so the
+     border's lower edge hung below the title and the label read as
+     dropped. inline-block with its own short line box, centred on the
+     title's middle, keeps the box inside the title's height. */
+  .proj__flag {
+    display: inline-block;
+    vertical-align: middle;
+    position: relative;
+    top: -.5pt;
+    font-size: 7.2pt;
+    font-weight: 600;
+    line-height: 1.45;
+    color: #9a5b00;
+    border: .6pt solid #e0b770;
+    border-radius: 2pt;
+    padding: 0 4pt;
+    margin-inline-start: 5pt;
+    white-space: nowrap;
+  }
+  .proj__when { font-size: 8.4pt; color: var(--ink-faint); white-space: nowrap; }
+  .proj__kind { margin: 0; font-size: 8.4pt; color: var(--ink-faint); }
+  .proj__desc { margin: var(--s1) 0 0; color: var(--ink-soft); }
+  .proj__link {
+    display: block;
+    margin-top: var(--s1);
+    font-size: 8.2pt;
+    direction: ltr;
+    text-align: left;
+  }
+
+  /* Short points under a project, and the "how I build" list. */
+  .points {
+    margin: var(--s2) 0 0;
+    padding-inline-start: 11pt;
+    color: var(--ink-soft);
+  }
+  .points li { margin-top: var(--s1); }
+  .points li::marker { color: var(--ink-faint); }
+  .points b { font-weight: 600; color: var(--ink); }
+
+  .others { margin: var(--s4) 0 0; color: var(--ink-soft); font-size: 8.6pt; }
+  .others b { font-weight: 600; color: var(--ink); }
+  .others .lat { white-space: nowrap; }
+
+  /* ---------- Footer line ---------- */
+  .tail {
+    margin-top: var(--s6);
+    padding-top: var(--s3);
+    border-top: .6pt solid var(--line-soft);
+    font-size: 8.2pt;
+    color: var(--ink-faint);
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s4);
+  }
+  .tail .lat { direction: ltr; }
+
+  /* ---------- Narrow screens ----------
+     Scoped to `screen` so none of it reaches the PDF. The sheet is a fixed
+     210mm, which overflows a phone sideways, so on a small screen it stops
+     pretending to be a sheet of paper and just becomes a page. */
+  @media screen and (max-width: 820px) {
+    html { background: #ffffff; }
+    .sheet {
+      width: auto;
+      min-height: 0;
+      margin: 0;
+      padding: 7mm 6mm 10mm;
+      box-shadow: none;
+    }
+    body { font-size: 10.5pt; }
+
+    .head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--s3);
+    }
+    .head__contact {
+      text-align: right;
+      white-space: normal;
+      font-size: 9.4pt;
+    }
+
+    /* A max-content label column plus a value column does not fit, and the
+       labels are short enough to read as headings on their own. */
+    .skills { grid-template-columns: 1fr; gap: var(--s1); }
+    .skills dt { margin-top: var(--s3); }
+    .skills dt:first-of-type { margin-top: 0; }
+
+    .edu__line, .proj__line { flex-direction: column; gap: 0; }
+    .proj__link { word-break: break-all; }
+    .tail { flex-direction: column; gap: var(--s2); }
+  }
+
+  /* ---------- Print ---------- */
+  @media print {
+    html { background: #ffffff; }
+    .sheet {
+      width: auto;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+    a { color: var(--ink); }
+    .proj__link { color: var(--ink-faint); }
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+
+  <header class="head">
+    <div>
+      <h1 class="head__name">روهام ابوترابیان</h1>
+      <p class="head__role">دانشجوی علوم کامپیوتر · ساخت محصول با هوش مصنوعی</p>
+    </div>
+    <div class="head__contact">
+      <span class="lat">abootorabianamir@gmail.com</span>
+      <span class="lat">+98 991 002 8005</span>
+      <a class="lat" href="https://rohamabootorabian.github.io">rohamabootorabian.github.io</a>
+      <a class="lat" href="https://github.com/RohamAbootorabian">github.com/RohamAbootorabian</a>
+      <a class="lat" href="https://www.linkedin.com/in/roham-abootorabian">linkedin.com/in/roham-abootorabian</a>
+      <span>تهران، ایران</span>
+    </div>
+  </header>
+
+  <section class="section">
+    <h2 class="section__title">خلاصه</h2>
+    <div class="summary">
+      <p>
+        دانشجوی سال سوم علوم کامپیوتر دانشگاه صنعتی امیرکبیر با معدل ۱۸ از ۲۰.
+        از خرداد ۱۴۰۵ اپ موبایل <span class="lat">Calorie Counter</span> را با
+        <span class="lat">Claude</span> می‌سازم، از اولین سند طراحی تا بک‌اندی که الان
+        روی <span class="lat">Supabase</span> در حال اجراست: ۴۵ برنامه‌ی مکتوب و بیش از
+        ۱۲۰ کامیت. مسئله، طراحی و تأیید نهایی با من است و بیشتر کد را
+        <span class="lat">Claude</span> می‌نویسد.
+      </p>
+      <p>
+        ساخت فنی <span class="lat">MVP</span> را در عمل تجربه کرده‌ام. چیزی که کم دارم
+        سمت محصول است: اعتبارسنجی ایده با کاربر واقعی، مدل درآمد، و ارائه‌ی محصول جلوی
+        داور و سرمایه‌گذار. در تیم می‌توانم ساخت، تست و استقرار <span class="lat">MVP</span>
+        را بر عهده بگیرم.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">پروژه‌ها</h2>
+
+    <article class="proj">
+      <div class="proj__line">
+        <p class="proj__name"><span class="lat">Calorie Counter</span> — کالری‌شمار از روی عکس<span class="proj__flag">در حال توسعه</span></p>
+        <span class="proj__when">۱۴۰۵</span>
+      </div>
+      <p class="proj__kind">پروژه‌ی شخصی · ساخته‌شده با <span class="lat">Claude Code</span></p>
+      <p class="proj__desc">
+        از روی عکس غذا، کالری، درشت‌مغذی‌ها و هشدار آلرژی برمی‌گرداند. کلاینت با
+        <span class="lat">Expo</span> و <span class="lat">TypeScript</span>؛ بک‌اند روی
+        <span class="lat">Supabase</span> با <span class="lat">Postgres</span>، امنیت سطح‌سطر،
+        احراز هویت، فضای ذخیره‌سازی، <span class="lat">Edge Function</span> و ۱۲ مهاجرت
+        پایگاه‌داده. احراز هویت، آنبوردینگ با محاسبه‌ی <span class="lat">TDEE</span>،
+        ویرایش وعده، تاریخچه با جست‌وجو، یادآور وعده و داشبورد روزانه، هفتگی و ماهانه
+        پیاده‌سازی شده.
+      </p>
+      <ul class="points">
+        <li>
+          <b>فراخوانی مدل:</b> عکس به یک <span class="lat">Edge Function</span> می‌رود و
+          <span class="lat">gpt-4o-mini</span> آنجا با <span class="lat">Structured Outputs</span>
+          و یک <span class="lat">JSON Schema</span> سخت‌گیر فراخوانی می‌شود. پاسخ نیمه‌کاره،
+          ردشده یا خراب به یک خطای مشخص تبدیل می‌شود و اپ از کار نمی‌افتد. کلید
+          <span class="lat">API</span> هیچ‌وقت روی گوشی نیست.
+        </li>
+        <li>
+          <b>اشکال‌زدایی پرامپت:</b> مدل برای بشقاب استیک هشدار بادام‌زمینی داد. علتش
+          مثالی بود که داخل خود پرامپت گذاشته بودیم. مثال را برداشتم، هر هشدار را به آیتمی
+          بستم که واقعاً در عکس شناسایی شده، و متن هشدار را سمت سرور ساختم.
+        </li>
+        <li>
+          <b>داده جدا از دستور:</b> یادداشت کاربر و اطلاعات سلامتش جدا از دستورها به مدل
+          داده می‌شوند، تا متنی که کاربر می‌نویسد نتواند رفتار مدل را عوض کند.
+        </li>
+        <li>
+          <b>هزینه و امنیت:</b> سقف ۵۰ تحلیل در روز برای هر کاربر. یک تست دوکاربره روی
+          سرور اصلی نشان داد کاربری می‌تواند به عکس کاربر دیگر ارجاع بدهد؛ این حفره در
+          مهاجرت بعدی بسته شد.
+        </li>
+      </ul>
+      <a class="proj__link lat" href="https://github.com/RohamAbootorabian/calorie-count">github.com/RohamAbootorabian/calorie-count</a>
+    </article>
+
+    <article class="proj">
+      <div class="proj__line">
+        <p class="proj__name"><span class="lat">PhoneKeys</span> — کیبورد زنده‌ی آیفون برای مک<span class="proj__flag">در حال توسعه</span></p>
+        <span class="proj__when">۱۴۰۵</span>
+      </div>
+      <p class="proj__kind">پروژه‌ی شخصی</p>
+      <p class="proj__desc">
+        روی گوشی تایپ می‌کنی و متن همان لحظه روی مک می‌نشیند. اپ گوشی و ایجنت نوار منوی
+        مک با <span class="lat">Swift</span> و <span class="lat">SwiftUI</span>، به‌اضافه‌ی
+        یک پکیج مشترک برای پروتکل که ۵۱ تست دارد. متن به شکل یونیکد تزریق می‌شود، پس فارسی
+        و انگلیسی بدون عوض کردن چیدمان کیبورد مک درست تایپ می‌شوند. دو دستگاه با
+        <span class="lat">Bonjour</span> همدیگر را پیدا می‌کنند و روی
+        <span class="lat">TLS</span> حرف می‌زنند، با کلیدی که هنگام جفت‌شدن از یک کد
+        <span class="lat">QR</span> خوانده می‌شود.
+      </p>
+      <a class="proj__link lat" href="https://github.com/RohamAbootorabian/PhoneKeys">github.com/RohamAbootorabian/PhoneKeys</a>
+    </article>
+
+    <article class="proj">
+      <div class="proj__line">
+        <p class="proj__name">وب‌سایت شخصی دوزبانه</p>
+        <span class="proj__when">۱۴۰۵</span>
+      </div>
+      <p class="proj__kind">پروژه‌ی شخصی · منتشرشده روی <span class="lat">GitHub Pages</span></p>
+      <p class="proj__desc">
+        با <span class="lat">HTML</span>، <span class="lat">CSS</span> و
+        <span class="lat">JavaScript</span> خالص و بدون فریم‌ورک. دوزبانه و راست‌چین، با تم
+        روشن و تاریک و رنگ‌هایی که همه استاندارد کنتراست <span class="lat">WCAG AA</span> را
+        رعایت می‌کنند. این رزومه هم از همان مخزن چاپ می‌شود.
+      </p>
+      <a class="proj__link lat" href="https://github.com/RohamAbootorabian/RohamAbootorabian.github.io">github.com/RohamAbootorabian/RohamAbootorabian.github.io</a>
+    </article>
+
+    <article class="proj">
+      <div class="proj__line">
+        <p class="proj__name"><span class="lat">Flask Library API</span> — سرویس مدیریت کتابخانه</p>
+        <span class="proj__when">۱۴۰۴</span>
+      </div>
+      <p class="proj__kind">پروژه‌ی درسی · دانشگاه صنعتی امیرکبیر</p>
+      <p class="proj__desc">
+        یک <span class="lat">REST API</span> با <span class="lat">Flask</span> در ۱۲ اندپوینت
+        برای کتاب‌ها، کاربران و رزروها، با اعتبارسنجی درخواست، مستند
+        <span class="lat">OpenAPI</span> و تست <span class="lat">pytest</span>.
+      </p>
+      <a class="proj__link lat" href="https://github.com/RohamAbootorabian/flask-library-api">github.com/RohamAbootorabian/flask-library-api</a>
+    </article>
+
+    <p class="others">
+      <b>پروژه‌های دیگر:</b>
+      <span class="lat">Simple Messenger</span>، پیام‌رسان بلادرنگ با سوکت و
+      <span class="lat">PyQt5</span> که پروژه‌ای تیمی بود و لایه‌ی پایگاه‌داده و رابط کاربری‌اش
+      با من بود؛ <span class="lat">Virtual File System</span>، سیستم فایل شبه‌یونیکس با
+      <span class="lat">Python</span>؛ <span class="lat">SmartBankATM</span>، شبیه‌ساز خودپرداز
+      دوزبانه با <span class="lat">PyQt6</span>؛ و یک سامانه‌ی کتابخانه با
+      <span class="lat">C</span>.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">روش ساخت با هوش مصنوعی</h2>
+    <ul class="points">
+      <li>
+        <b>برنامه پیش از کد:</b> هر قابلیت قبل از کدنویسی یک سند برنامه دارد که مسئله،
+        راه‌حل، فایل‌های درگیر، حالت‌های مرزی و روش تأیید را می‌نویسد.
+      </li>
+      <li>
+        <b>بازبینی چندعاملی:</b> چند ایجنت <span class="lat">Claude</span> هم‌زمان هر برنامه
+        را از چهار زاویه نقد می‌کنند: درستی، سادگی، حالت‌های خرابی، و داده و حریم خصوصی.
+        ایرادهای جدی پیش از اجرا رفع می‌شوند.
+      </li>
+      <li>
+        <b>تأیید روی دستگاه:</b> بعد از بررسی <span class="lat">TypeScript</span> و
+        <span class="lat">lint</span>، هر قابلیت روی گوشی اجرا و امتحان می‌شود.
+      </li>
+      <li>
+        <b>حافظه‌ی پروژه:</b> آخر هر جلسه یک ژورنال تصمیم‌ها و یک یادداشت تحویل نوشته
+        می‌شود، تا جلسه‌ی بعد با همه‌ی زمینه شروع شود.
+      </li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">مهارت‌ها</h2>
+    <dl class="skills">
+      <dt>هوش مصنوعی</dt>
+      <dd><span class="lat">Claude Code</span>، <span class="lat">OpenAI API</span>، <span class="lat">Structured Outputs</span>، طراحی و اشکال‌زدایی پرامپت، کنترل هزینه و خطای مدل</dd>
+
+      <dt>موبایل و وب</dt>
+      <dd class="lat">React Native / Expo, TypeScript, SwiftUI, HTML, CSS, JavaScript</dd>
+
+      <dt>بک‌اند و داده</dt>
+      <dd><span class="lat">Supabase (Postgres, RLS, Auth, Storage, Edge Functions), Flask, REST, OpenAPI, SQLite</span></dd>
+
+      <dt>زبان‌ها</dt>
+      <dd class="lat">Python, TypeScript, JavaScript, Swift, C, C++, SQL</dd>
+
+      <dt>ابزار و استقرار</dt>
+      <dd><span class="lat">Git, GitHub, GitHub Pages, pg_cron</span>، تست با <span class="lat">pytest</span> و <span class="lat">Swift Testing</span></dd>
+
+      <dt>زبان خارجی</dt>
+      <dd>فارسی مادری، انگلیسی در سطح حرفه‌ای</dd>
+    </dl>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">تحصیلات</h2>
+    <div class="edu__line">
+      <p class="edu__degree">کارشناسی علوم کامپیوتر</p>
+      <span class="edu__when">مهر ۱۴۰۳ تا کنون · معدل ۱۸ از ۲۰</span>
+    </div>
+    <p class="edu__where">دانشگاه صنعتی امیرکبیر (پلی‌تکنیک تهران)</p>
+    <p class="edu__courses">
+      <b>دروس مرتبط:</b>
+      هوش مصنوعی، طراحی نرم‌افزار، ساختمان داده، طراحی الگوریتم، برنامه‌نویسی پیشرفته.
+    </p>
+  </section>
+
+  <p class="tail">
+    <span>همه‌ی پروژه‌ها عمومی‌اند و کدشان قابل بررسی است.</span>
+    <span class="lat">rohamabootorabian.github.io</span>
+  </p>
+
+</main>
+</body>
+</html>

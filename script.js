@@ -4,6 +4,14 @@ const root = document.documentElement;
 const themeBtn = document.getElementById('themeToggle');
 const langBtn = document.getElementById('langToggle');
 const media = window.matchMedia('(prefers-color-scheme: dark)');
+const themeColor = document.getElementById('themeColorMeta');
+
+// Storage can throw in restricted contexts. Preferences are a convenience,
+// so a failed read or write is ignored rather than allowed to stop the page.
+const store = {
+  get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
+  set(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* not saved */ } },
+};
 
 /* ---------- Language ---------- */
 
@@ -68,11 +76,18 @@ function applyLanguage(lang) {
 
 langBtn.addEventListener('click', () => {
   const next = currentLang() === 'fa' ? 'en' : 'fa';
-  localStorage.setItem('lang', next);
+  store.set('lang', next);
   applyLanguage(next);
 });
 
 /* ---------- Theme ---------- */
+
+// The browser chrome colour follows the page, not just the OS setting.
+// Values match --paper in styles.css.
+function syncThemeColor() {
+  if (!themeColor) return;
+  themeColor.setAttribute('content', root.getAttribute('data-theme') === 'dark' ? '#071d26' : '#eef1f2');
+}
 
 function syncThemeLabel() {
   const isDark = root.getAttribute('data-theme') === 'dark';
@@ -84,15 +99,17 @@ function syncThemeLabel() {
 themeBtn.addEventListener('click', () => {
   const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
   root.setAttribute('data-theme', next);
-  localStorage.setItem('theme', next);
+  store.set('theme', next);
   syncThemeLabel();
+  syncThemeColor();
 });
 
 // Follow the OS theme until the user picks one explicitly
 media.addEventListener('change', (e) => {
-  if (localStorage.getItem('theme')) return;
+  if (store.get('theme')) return;
   root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
   syncThemeLabel();
+  syncThemeColor();
 });
 
 /* ---------- Footer year ---------- */

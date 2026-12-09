@@ -12,7 +12,7 @@
 const TRANSLATIONS = {
   en: {
     'meta.title': 'Roham Abootorabian — Software Developer',
-    'meta.desc': 'Roham Abootorabian — Computer Science student at Amirkabir University of Technology. I build complete systems: REST APIs, desktop applications, and the data layers behind them.',
+    'meta.desc': 'Roham Abootorabian — Computer Science student at Amirkabir University of Technology. I build complete systems: REST APIs, mobile and desktop apps (iPhone and Mac included), and the data layers behind them.',
 
     'skip': 'Skip to content',
     'nav.top': 'Back to top',
@@ -41,8 +41,8 @@ const TRANSLATIONS = {
     'layers.off': 'not covered',
 
     'about.title': 'About',
-    'about.p1': 'I\'m a Computer Science student in Tehran. What interests me is how a system fits together: where the data lives, how the pieces talk to each other, and how it feels to use. Most of what I\'ve built came out of university coursework and personal curiosity: a REST API with 12 endpoints, a real-time messenger over raw sockets, a Unix-like virtual file system, an ATM simulator with a bilingual interface, and a library management system written in C.',
-    'about.p2': 'The language has always been whatever the problem needed (Python, C, JavaScript), and picking up the next one has never been the hard part. I\'m comfortable across the stack a small project takes: designing the data layer, wiring up the logic, and building the interface people actually touch. I\'m currently looking for an internship where I can work on real systems alongside people who\'ve built them before.',
+    'about.p1': 'I\'m a Computer Science student in Tehran. What interests me is how a system fits together: where the data lives, how the pieces talk to each other, and how it feels to use. Right now I\'m building a mobile app that estimates the calories in a photo of a meal, and an iPhone app that types straight onto a Mac. Before those came coursework and personal projects: a REST API with 12 endpoints, a real-time messenger over raw sockets, a Unix-like virtual file system, an ATM simulator with a bilingual interface, and a library management system written in C.',
+    'about.p2': 'The language has always been whatever the problem needed (Python, C, JavaScript, TypeScript, Swift), and picking up the next one has never been the hard part. I\'m comfortable across the stack a small project takes: designing the data layer, wiring up the logic, and building the interface people actually touch. I\'m currently looking for an internship where I can work on real systems alongside people who\'ve built them before.',
     'about.p3': 'AI tools are part of how I work day to day, Claude in particular. I use them to explore design options, review my own code, track down bugs and move faster through the parts that are mechanical. What ships still has to be understood and defended line by line, and that part stays mine.',
     'about.eduTitle': 'Education',
     'about.degree': 'BSc, Computer Science',
@@ -81,7 +81,6 @@ const TRANSLATIONS = {
 
     'work.title': 'Projects',
     'work.view': 'View on GitHub',
-    'work.live': 'Live site',
     'work.source': 'Source',
     'work.wip': 'In development',
 
@@ -98,7 +97,6 @@ const TRANSLATIONS = {
     'p5.meta': 'Personal project, 2026',
     'p5.desc': 'This site. Built from scratch in plain HTML, CSS and JavaScript, without a framework or a build step. Fully bilingual in English and Persian with a right-to-left layout flip, light and dark themes, a token-based design system, and hand-drawn SVG artwork. Every colour pair meets <strong>WCAG AA contrast</strong>, and the page is about 230&nbsp;KB, most of that the typeface.',
     'p5.aria': 'View the portfolio source on GitHub (opens in a new tab)',
-    'p5.ariaLive': 'Open the live portfolio site (opens in a new tab)',
     'p5.alt': 'Personal Portfolio Website: a bilingual portfolio built with plain HTML, CSS and JavaScript. Features listed are English and Persian with RTL, light and dark themes, WCAG AA accessibility, and no frameworks, shown beside a browser split between a light left-to-right view and a dark right-to-left view.',
 
     'p6.meta': 'Course project at Amirkabir University, 2025',
@@ -160,7 +158,7 @@ const TRANSLATIONS = {
 
   fa: {
     'meta.title': 'روهام ابوترابیان — توسعه‌دهنده‌ی نرم‌افزار',
-    'meta.desc': 'روهام ابوترابیان — دانشجوی علوم کامپیوتر دانشگاه صنعتی امیرکبیر. سیستم‌های کامل می‌سازم: REST API، برنامه‌های دسکتاپ و لایه‌ی داده‌ی پشت آن‌ها.',
+    'meta.desc': 'روهام ابوترابیان — دانشجوی علوم کامپیوتر دانشگاه صنعتی امیرکبیر. سیستم‌های کامل می‌سازم: REST API، اپلیکیشن‌های موبایل و دسکتاپ (از جمله برای آیفون و مک) و لایه‌ی داده‌ی پشت آن‌ها.',
 
     'skip': 'رفتن به محتوا',
     'nav.top': 'بازگشت به بالا',
@@ -189,8 +187,8 @@ const TRANSLATIONS = {
     'layers.off': 'پوشش داده نشده',
 
     'about.title': 'درباره‌ی من',
-    'about.p1': 'دانشجوی علوم کامپیوتر در تهران هستم. چیزی که برایم جذاب است این است که یک سیستم چطور کنار هم می‌نشیند: داده کجا ذخیره می‌شود، بخش‌ها چطور با هم حرف می‌زنند، و کار کردن با آن چه حسی دارد. بیشتر چیزهایی که ساخته‌ام از دل پروژه‌های درسی و کنجکاوی شخصی بیرون آمده‌اند: یک REST API با ۱۲ اندپوینت، یک پیام‌رسان بلادرنگ روی سوکت خام، یک سیستم فایل مجازی شبیه به یونیکس، یک شبیه‌ساز خودپرداز با رابط دوزبانه، و یک سیستم مدیریت کتابخانه به زبان C.',
-    'about.p2': 'زبان همیشه همانی بوده که مسئله لازم داشته (Python، C، JavaScript) و یاد گرفتن زبان بعدی هیچ‌وقت بخش سخت کار نبوده. با همه‌ی لایه‌هایی که یک پروژه‌ی کوچک لازم دارد راحتم: طراحی لایه‌ی داده، پیاده‌سازی منطق برنامه، و ساخت رابطی که کاربر واقعاً با آن کار می‌کند. در حال حاضر دنبال یک فرصت کارآموزی هستم تا روی سیستم‌های واقعی و در کنار افرادی که پیش‌تر آن‌ها را ساخته‌اند کار کنم.',
+    'about.p1': 'دانشجوی علوم کامپیوتر در تهران هستم. چیزی که برایم جذاب است این است که یک سیستم چطور کنار هم می‌نشیند: داده کجا ذخیره می‌شود، بخش‌ها چطور با هم حرف می‌زنند، و کار کردن با آن چه حسی دارد. الان دو پروژه در دست ساخت دارم: یک اپلیکیشن موبایل که کالری غذا را از روی عکسش تخمین می‌زند، و یک اپ آیفون که مستقیم روی مک تایپ می‌کند. پیش از آن‌ها، پروژه‌های درسی و شخصی‌ام این‌ها بودند: یک REST API با ۱۲ اندپوینت، یک پیام‌رسان بلادرنگ روی سوکت خام، یک سیستم فایل مجازی شبیه به یونیکس، یک شبیه‌ساز خودپرداز با رابط دوزبانه، و یک سیستم مدیریت کتابخانه به زبان C.',
+    'about.p2': 'زبان همیشه همانی بوده که مسئله لازم داشته <span dir="ltr">(Python, C, JavaScript, TypeScript, Swift)</span> و یاد گرفتن زبان بعدی هیچ‌وقت بخش سخت کار نبوده. با همه‌ی لایه‌هایی که یک پروژه‌ی کوچک لازم دارد راحتم: طراحی لایه‌ی داده، پیاده‌سازی منطق برنامه، و ساخت رابطی که کاربر واقعاً با آن کار می‌کند. در حال حاضر دنبال یک فرصت کارآموزی هستم تا روی سیستم‌های واقعی و در کنار افرادی که پیش‌تر آن‌ها را ساخته‌اند کار کنم.',
     'about.p3': 'ابزارهای هوش مصنوعی بخشی از روند کار روزمره‌ی من هستند، به‌طور مشخص Claude. از آن‌ها برای بررسی گزینه‌های طراحی، مرور کد خودم، پیدا کردن باگ‌ها و سریع‌تر رد شدن از کارهای مکانیکی استفاده می‌کنم. ولی چیزی که منتشر می‌شود باید خط به خط فهمیده و قابل دفاع باشد، و آن بخش همچنان کار خودم است.',
     'about.eduTitle': 'تحصیلات',
     'about.degree': 'کارشناسی علوم کامپیوتر',
@@ -229,24 +227,22 @@ const TRANSLATIONS = {
 
     'work.title': 'پروژه‌ها',
     'work.view': 'مشاهده در GitHub',
-    'work.live': 'مشاهده‌ی سایت',
     'work.source': 'سورس‌کد',
     'work.wip': 'در حال توسعه',
 
     'p8.meta': 'پروژه‌ی شخصی، ۱۴۰۵',
-    'p8.desc': 'آیفون به‌عنوان کیبورد زنده‌ی مک: روی گوشی تایپ می‌کنی و متن همان لحظه روی لپ‌تاپ می‌نشیند. هر دو طرف با Swift نوشته شده، با SwiftUI برای اپ گوشی و ایجنت نوار منوی مک، و یک پکیج مشترک که پروتکل بین آن دو را نگه می‌دارد. <strong>مک هیچ‌وقت چیدمان کیبوردش را عوض نمی‌کند.</strong> متن به شکل یونیکد و از راه <code>CGEventKeyboardSetUnicodeString</code> می‌رسد، پس فارسی و انگلیسی هر دو درست تایپ می‌شوند، فارغ از اینکه مک روی چه زبانی باشد. دو دستگاه همدیگر را با Bonjour پیدا می‌کنند و روی یک اتصال TLS حرف می‌زنند که کلیدش از یک QR هنگام جفت‌شدن خوانده می‌شود. پکیج مشترک ۵۱ تست دارد.',
+    'p8.desc': 'آیفون به‌عنوان کیبورد زنده‌ی مک: با تایپ روی گوشی، متن همان لحظه روی لپ‌تاپ می‌نشیند. هر دو طرف با Swift نوشته شده، با SwiftUI برای اپ گوشی و ایجنت نوار منوی مک، و یک پکیج مشترک که پروتکل بین آن دو را نگه می‌دارد. <strong>مک هیچ‌وقت چیدمان کیبوردش را عوض نمی‌کند.</strong> متن به شکل یونیکد و از راه <code>CGEventKeyboardSetUnicodeString</code> می‌رسد، پس فارسی و انگلیسی هر دو درست تایپ می‌شوند، فارغ از اینکه مک روی چه زبانی باشد. دو دستگاه همدیگر را با Bonjour پیدا می‌کنند و روی یک اتصال TLS حرف می‌زنند که کلیدش از یک QR هنگام جفت‌شدن خوانده می‌شود. پکیج مشترک ۵۱ تست دارد.',
     'p8.aria': 'مشاهده‌ی PhoneKeys در GitHub (در تب جدید باز می‌شود)',
     'p8.alt': 'PhoneKeys: آیفونی که به‌عنوان کیبورد زنده‌ی مک به کار می‌رود. قابلیت‌های فهرست‌شده: تایپ مستقیم روی مک، فارسی و انگلیسی، جفت‌شدن با کد QR، و رمزنگاری روی شبکه‌ی محلی، در کنار کیبورد گوشی که متن را به صفحه‌ی لپ‌تاپ می‌فرستد.',
 
     'p7.meta': 'پروژه‌ی شخصی، ساخته‌شده همراه با Claude، ۱۴۰۵',
-    'p7.desc': 'یک اپلیکیشن موبایل که از روی عکس غذا، کالری، درشت‌مغذی‌ها و امتیاز کیفیت غذا را برمی‌گرداند. سمت گوشی با Expo و TypeScript؛ پشت آن Supabase با Postgres، احراز هویت، فضای ذخیره‌سازی و Edge Function، به‌همراه امنیت سطح‌سطر و شش مهاجرت پایگاه‌داده. <strong>گوشی هیچ‌وقت مستقیم با سرویس هوش مصنوعی حرف نمی‌زند.</strong> عکس به یک Edge Function می‌رود، آنجا مدل تصویری فراخوانی می‌شود و JSON اعتبارسنجی‌شده برمی‌گردد، پس کلید API روی دستگاه قرار نمی‌گیرد. همراه با Claude ساخته شده: هر قابلیت اول به شکل یک پلن نوشته می‌شود، از یک بازبینی سخت‌گیرانه عبور می‌کند، و تازه بعد پیاده‌سازی می‌شود.',
+    'p7.desc': 'یک اپلیکیشن موبایل که از روی عکس غذا، کالری، درشت‌مغذی‌ها و امتیاز کیفیت غذا را برمی‌گرداند. سمت گوشی با Expo و TypeScript؛ پشت آن Supabase با Postgres، احراز هویت، فضای ذخیره‌سازی و Edge Function، به‌همراه امنیت سطح‌سطر و شش مایگریشن پایگاه‌داده. <strong>گوشی هیچ‌وقت مستقیم با سرویس هوش مصنوعی حرف نمی‌زند.</strong> عکس به یک Edge Function می‌رود، آنجا مدل تصویری فراخوانی می‌شود و JSON اعتبارسنجی‌شده برمی‌گردد، پس کلید API روی دستگاه قرار نمی‌گیرد. همراه با Claude ساخته شده: هر قابلیت اول به شکل یک طرح نوشته می‌شود، از یک بازبینی سخت‌گیرانه عبور می‌کند، و تازه بعد پیاده‌سازی می‌شود.',
     'p7.aria': 'مشاهده‌ی Calorie Counter در GitHub (در تب جدید باز می‌شود)',
     'p7.alt': 'Calorie Counter: اپلیکیشن موبایلی که عکس غذا را به کالری، درشت‌مغذی‌ها و امتیاز کیفیت تبدیل می‌کند. قابلیت‌های فهرست‌شده: تحلیل عکس به تغذیه، درشت‌مغذی‌ها و امتیاز کیفیت، جمع روزانه در برابر اهداف، و کلیدهای API که هرگز از سرور خارج نمی‌شوند، در کنار گوشی‌ای که عکس غذا، عدد کالری و نوارهای درشت‌مغذی را نشان می‌دهد.',
 
     'p5.meta': 'پروژه‌ی شخصی، ۱۴۰۵',
     'p5.desc': 'همین سایت. از صفر با HTML، CSS و JavaScript خالص ساخته شده، بدون فریم‌ورک و بدون مرحله‌ی build. کاملاً دوزبانه (فارسی و انگلیسی) با چیدمان راست‌چین، تم روشن و تاریک، سیستم طراحی مبتنی بر توکن، و تصاویر SVG دست‌ساز. همه‌ی ترکیب‌های رنگی استاندارد <strong>کنتراست WCAG AA</strong> را رعایت می‌کنند و حجم صفحه حدود ۲۳۰ کیلوبایت است که بیشترش فونت است.',
     'p5.aria': 'مشاهده‌ی سورس‌کد سایت در GitHub (در تب جدید باز می‌شود)',
-    'p5.ariaLive': 'باز کردن نسخه‌ی زنده‌ی سایت (در تب جدید باز می‌شود)',
     'p5.alt': 'وب‌سایت شخصی: یک نمونه‌کار دوزبانه ساخته‌شده با HTML، CSS و JavaScript خالص. قابلیت‌های فهرست‌شده: فارسی و انگلیسی با چیدمان راست‌چین، تم روشن و تاریک، دسترس‌پذیری WCAG AA و بدون فریم‌ورک، در کنار مرورگری که نیمه‌ی روشن چپ‌چین و نیمه‌ی تاریک راست‌چین را نشان می‌دهد.',
 
     'p6.meta': 'پروژه‌ی درسی، دانشگاه صنعتی امیرکبیر، ۱۴۰۴',
@@ -263,7 +259,7 @@ const TRANSLATIONS = {
     'tag.debugging': 'اشکال‌زدایی',
     'tag.docs': 'مستندسازی',
     'tag.aireview': 'مرور کد با هوش مصنوعی',
-    'tag.aivision': 'بینایی ماشین',
+    'tag.aivision': 'AI Vision',
     'tag.localnet': 'شبکه‌ی محلی',
     'tag.prompting': 'طراحی پرامپت',
     'tag.threading': 'Threading',

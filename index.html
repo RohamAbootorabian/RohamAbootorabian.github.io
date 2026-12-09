@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="meta.title">Roham Abootorabian — Software Developer</title>
-  <meta name="description" data-i18n-content="meta.desc" content="Roham Abootorabian — Computer Science student at Amirkabir University of Technology. I build complete systems: REST APIs, desktop applications, and the data layers behind them.">
+  <meta name="description" data-i18n-content="meta.desc" content="Roham Abootorabian — Computer Science student at Amirkabir University of Technology. I build complete systems: REST APIs, mobile and desktop apps (iPhone and Mac included), and the data layers behind them.">
 
   <link rel="canonical" href="https://rohamabootorabian.github.io/">
 
@@ -24,7 +24,7 @@
        do not render SVG. -->
   <meta property="og:site_name" content="Roham Abootorabian">
   <meta property="og:title" content="Roham Abootorabian — Software Developer">
-  <meta property="og:description" content="Computer Science student at Amirkabir University of Technology. I build complete systems: REST APIs, desktop applications, and the data layers behind them.">
+  <meta property="og:description" content="Computer Science student at Amirkabir University of Technology. I build complete systems: REST APIs, mobile and desktop apps (iPhone and Mac included), and the data layers behind them.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rohamabootorabian.github.io/">
   <meta property="og:locale" content="en_US">
@@ -37,10 +37,12 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Roham Abootorabian — Software Developer">
-  <meta name="twitter:description" content="Computer Science student at Amirkabir University of Technology. I build complete systems: REST APIs, desktop applications, and the data layers behind them.">
+  <meta name="twitter:description" content="Computer Science student at Amirkabir University of Technology. I build complete systems: REST APIs, mobile and desktop apps (iPhone and Mac included), and the data layers behind them.">
   <meta name="twitter:image" content="https://rohamabootorabian.github.io/assets/og-image.png?v=4">
-  <meta name="theme-color" content="#eef1f2" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#071d26" media="(prefers-color-scheme: dark)">
+  <!-- One meta, kept in step with the active theme by the script below and
+       by script.js when the theme is toggled. Without JS the page is light,
+       so the light --paper is the right fallback. -->
+  <meta name="theme-color" id="themeColorMeta" content="#eef1f2">
 
   <!-- Structured data: tells search engines this page is a person, who that
        person is, and which accounts are the same person — instead of leaving
@@ -52,9 +54,9 @@
     "name": "Roham Abootorabian",
     "alternateName": "روهام ابوترابیان",
     "url": "https://rohamabootorabian.github.io/",
-    "image": "https://rohamabootorabian.github.io/assets/og-image.png",
-    "jobTitle": "Software Engineering Student",
-    "description": "Computer Science student at Amirkabir University of Technology. I build complete systems: REST APIs, desktop applications, and the data layers behind them.",
+    "image": "https://rohamabootorabian.github.io/assets/roham-avatar.jpg",
+    "jobTitle": "Computer Science Student",
+    "description": "Computer Science student at Amirkabir University of Technology. I build complete systems: REST APIs, mobile and desktop apps (iPhone and Mac included), and the data layers behind them.",
     "email": "mailto:abootorabianamir@gmail.com",
     "knowsLanguage": [
       { "@type": "Language", "name": "Persian", "alternateName": "fa" },
@@ -65,7 +67,7 @@
       "PyQt", "SQL", "C", "JavaScript", "Swift", "Web accessibility",
       "AI-assisted development", "Large language models"
     ],
-    "alumniOf": {
+    "affiliation": {
       "@type": "CollegeOrUniversity",
       "name": "Amirkabir University of Technology",
       "alternateName": "Tehran Polytechnic",
@@ -87,12 +89,20 @@
   <!-- Set theme and language before first paint so neither flashes on load -->
   <script>
     (function () {
-      var d = document.documentElement;
-      var saved = localStorage.getItem('theme');
-      var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      d.setAttribute('data-theme', saved || (dark ? 'dark' : 'light'));
+      // Storage can throw (blocked cookies, some private modes). A missing
+      // preference just means "use the default", never a broken page.
+      function read(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
 
-      var lang = localStorage.getItem('lang');
+      var d = document.documentElement;
+      var saved = read('theme');
+      var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved || (dark ? 'dark' : 'light');
+      d.setAttribute('data-theme', theme);
+      // Matches --paper in styles.css for each theme.
+      document.getElementById('themeColorMeta')
+        .setAttribute('content', theme === 'dark' ? '#071d26' : '#eef1f2');
+
+      var lang = read('lang');
       if (!lang) lang = (navigator.language || '').toLowerCase().startsWith('fa') ? 'fa' : 'en';
       d.setAttribute('lang', lang);
       d.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
@@ -107,15 +117,16 @@
   <!-- ?v= is bumped on every deploy so browsers fetch the new file instead
        of serving a stale cached copy -->
   <link rel="stylesheet" href="fonts.css?v=11">
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
   <header class="masthead">
-    <!-- dir="ltr" pins the bar's layout: the menu is English in both
-         languages, so it keeps the same order even when the page is RTL -->
-    <nav class="masthead__bar" aria-label="Main" dir="ltr">
+    <!-- The bar mirrors with the page: in Persian the name sits on the
+         right, the links read right to left, and the controls move to the
+         left. Only the two controls keep a fixed order (dir="ltr" below). -->
+    <nav class="masthead__bar" aria-label="Main">
       <a class="masthead__id" href="#top" data-i18n-aria="nav.top" aria-label="Back to top">
         <!-- Decorative: the link is already named by its aria-label, so an
              alt here would just be read out twice. -->
@@ -123,7 +134,6 @@
              alt="" decoding="async">
         <span class="masthead__name" data-i18n="nav.name">Roham Abootorabian</span>
       </a>
-      <!-- Labels translate, but the bar keeps its LTR order (dir="ltr" above) -->
       <ul class="masthead__nav">
         <li><a href="#about"   data-i18n="nav.about">About</a></li>
         <li><a href="#skills"  data-i18n="nav.skills">Skills</a></li>
@@ -131,7 +141,7 @@
         <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
 
-      <div class="masthead__controls">
+      <div class="masthead__controls" dir="ltr">
         <button class="control" id="langToggle" type="button"
                 data-i18n-aria="lang.switch" aria-label="Switch to Persian">
           <!-- The page ships in English, so this fallback must match
@@ -212,101 +222,85 @@
         <h2 class="sr-only" id="indexTitle" data-i18n="index.title">The systems on this page</h2>
         <ul class="index" aria-labelledby="indexTitle">
           <li class="index__row">
-            <a class="index__link" href="#calorie-counter">
-              <span class="index__name">Calorie Counter</span>
-              <span class="flag" data-i18n="work.wip">In development</span>
-              <span class="index__leader" aria-hidden="true"></span>
-              <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
-                <li class="layer layer--on"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
-                <li class="layer layer--on"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
-                <li class="layer layer--on"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
-              </ul>
-            </a>
+            <a class="index__link" href="#calorie-counter"><span class="index__name">Calorie Counter</span></a>
+            <span class="flag" data-i18n="work.wip">In development</span>
+            <span class="index__leader" aria-hidden="true"></span>
+            <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
+              <li class="layer layer--on"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+              <li class="layer layer--on"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+              <li class="layer layer--on"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+            </ul>
           </li>
 
           <li class="index__row">
-            <a class="index__link" href="#phonekeys">
-              <span class="index__name">PhoneKeys</span>
-              <span class="flag" data-i18n="work.wip">In development</span>
-              <span class="index__leader" aria-hidden="true"></span>
-              <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
-                <li class="layer layer--on"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
-                <li class="layer layer--on"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
-                <li class="layer"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.off">not covered</span>)</span></li>
-              </ul>
-            </a>
+            <a class="index__link" href="#phonekeys"><span class="index__name">PhoneKeys</span></a>
+            <span class="flag" data-i18n="work.wip">In development</span>
+            <span class="index__leader" aria-hidden="true"></span>
+            <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
+              <li class="layer layer--on"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+              <li class="layer layer--on"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+              <li class="layer"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.off">not covered</span>)</span></li>
+            </ul>
           </li>
 
           <li class="index__row">
-            <a class="index__link" href="#portfolio">
-              <span class="index__name">Personal Portfolio Website</span>
-              <span class="index__leader" aria-hidden="true"></span>
-              <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
-                <li class="layer layer--on"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
-                <li class="layer"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.off">not covered</span>)</span></li>
-                <li class="layer"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.off">not covered</span>)</span></li>
-              </ul>
-            </a>
+            <a class="index__link" href="#portfolio"><span class="index__name">Personal Portfolio Website</span></a>
+            <span class="index__leader" aria-hidden="true"></span>
+            <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
+              <li class="layer layer--on"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+              <li class="layer"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.off">not covered</span>)</span></li>
+              <li class="layer"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.off">not covered</span>)</span></li>
+            </ul>
           </li>
 
           <li class="index__row">
-            <a class="index__link" href="#flask-library-api">
-              <span class="index__name">Flask Library API</span>
-              <span class="index__leader" aria-hidden="true"></span>
-              <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
-                <li class="layer layer--on"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
-                <li class="layer layer--on"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
-                <li class="layer layer--on"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
-              </ul>
-            </a>
+            <a class="index__link" href="#flask-library-api"><span class="index__name">Flask Library API</span></a>
+            <span class="index__leader" aria-hidden="true"></span>
+            <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
+              <li class="layer layer--on"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+              <li class="layer layer--on"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+              <li class="layer layer--on"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+            </ul>
           </li>
 
           <li class="index__row">
-            <a class="index__link" href="#simple-messenger">
-              <span class="index__name">Simple Messenger</span>
-              <span class="index__leader" aria-hidden="true"></span>
-              <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
-                <li class="layer layer--on"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
-                <li class="layer layer--on"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
-                <li class="layer layer--on"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
-              </ul>
-            </a>
+            <a class="index__link" href="#simple-messenger"><span class="index__name">Simple Messenger</span></a>
+            <span class="index__leader" aria-hidden="true"></span>
+            <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
+              <li class="layer layer--on"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+              <li class="layer layer--on"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+              <li class="layer layer--on"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+            </ul>
           </li>
 
           <li class="index__row">
-            <a class="index__link" href="#virtual-file-system">
-              <span class="index__name">Virtual File System</span>
-              <span class="index__leader" aria-hidden="true"></span>
-              <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
-                <li class="layer"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.off">not covered</span>)</span></li>
-                <li class="layer layer--on"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
-                <li class="layer layer--on"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
-              </ul>
-            </a>
+            <a class="index__link" href="#virtual-file-system"><span class="index__name">Virtual File System</span></a>
+            <span class="index__leader" aria-hidden="true"></span>
+            <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
+              <li class="layer"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.off">not covered</span>)</span></li>
+              <li class="layer layer--on"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+              <li class="layer layer--on"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+            </ul>
           </li>
 
           <li class="index__row">
-            <a class="index__link" href="#smartbank-atm">
-              <span class="index__name">SmartBankATM</span>
-              <span class="index__leader" aria-hidden="true"></span>
-              <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
-                <li class="layer layer--on"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
-                <li class="layer layer--on"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
-                <li class="layer"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.off">not covered</span>)</span></li>
-              </ul>
-            </a>
+            <a class="index__link" href="#smartbank-atm"><span class="index__name">SmartBankATM</span></a>
+            <span class="index__leader" aria-hidden="true"></span>
+            <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
+              <li class="layer layer--on"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+              <li class="layer layer--on"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+              <li class="layer"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.off">not covered</span>)</span></li>
+            </ul>
           </li>
 
           <li class="index__row">
-            <a class="index__link" href="#library-management-system">
-              <span class="index__name">Library Management System</span>
-              <span class="index__leader" aria-hidden="true"></span>
-              <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
-                <li class="layer"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.off">not covered</span>)</span></li>
-                <li class="layer layer--on"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
-                <li class="layer layer--on"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
-              </ul>
-            </a>
+            <a class="index__link" href="#library-management-system"><span class="index__name">Library Management System</span></a>
+            <span class="index__leader" aria-hidden="true"></span>
+            <ul class="layers" data-i18n-aria="layers.label" aria-label="Layers this system covers">
+              <li class="layer"><span data-i18n="layers.interface">interface</span><span class="sr-only"> (<span data-i18n="layers.off">not covered</span>)</span></li>
+              <li class="layer layer--on"><span data-i18n="layers.logic">logic</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+              <li class="layer layer--on"><span data-i18n="layers.data">data</span><span class="sr-only"> (<span data-i18n="layers.on">covered</span>)</span></li>
+            </ul>
           </li>
         </ul>
       </div>
@@ -319,17 +313,21 @@
         <div>
           <div class="prose">
             <p data-i18n="about.p1">
-              I'm a Computer Science student in Tehran. What interests me is how a
-              system fits together: where the data lives, how the pieces talk to each
-              other, and how it feels to use. Most of what I've built came out of
-              university coursework and personal curiosity: a REST API with 12
-              endpoints, a real-time messenger over raw sockets, a Unix-like virtual
-              file system, an ATM simulator with a bilingual interface, and a library
-              management system written in C.
+              I'm a Computer Science student in Tehran. What interests me is
+              how a system fits together: where the data lives, how the
+              pieces talk to each other, and how it feels to use. Right now
+              I'm building a mobile app that estimates the calories in a
+              photo of a meal, and an iPhone app that types straight onto a
+              Mac. Before those came coursework and personal projects: a
+              REST API with 12 endpoints, a real-time messenger over raw
+              sockets, a Unix-like virtual file system, an ATM simulator
+              with a bilingual interface, and a library management system
+              written in C.
             </p>
-            <p data-i18n="about.p2">
-              The language has always been whatever the problem needed (Python, C,
-              JavaScript), and picking up the next one has never been the hard part.
+            <p data-i18n-html="about.p2">
+              The language has always been whatever the problem needed (Python,
+              C, JavaScript, TypeScript, Swift), and picking up the next one has
+              never been the hard part.
               I'm comfortable across the stack a small project takes: designing the data
               layer, wiring up the logic, and building the interface people actually
               touch. I'm currently looking for an internship where I can work on real
@@ -479,8 +477,9 @@
     <!-- ============================================================
          WORK
 
-         The project still moving gets the wide treatment because it is
-         the current work; the finished six run as a list underneath.
+         The two projects still in development get the wide treatment
+         because they are the current work; the finished six run as a list
+         underneath.
          No boxes: the artwork carries a panel, the text stands on the
          page on its own.
          ============================================================ -->
@@ -497,7 +496,7 @@
             </div>
             <div>
               <h3 class="entry__title">
-                Calorie Counter
+                <span class="entry__name">Calorie Counter</span>
                 <span class="flag" data-i18n="work.wip">In development</span>
               </h3>
               <p class="entry__meta" data-i18n="p7.meta">Personal project, built with Claude, 2026</p>
@@ -536,7 +535,7 @@
             </div>
             <div>
               <h3 class="entry__title">
-                PhoneKeys
+                <span class="entry__name">PhoneKeys</span>
                 <span class="flag" data-i18n="work.wip">In development</span>
               </h3>
               <p class="entry__meta" data-i18n="p8.meta">Personal project, 2026</p>
@@ -576,7 +575,7 @@
                      loading="lazy" decoding="async" data-i18n-alt="p5.alt"
                      alt="Personal Portfolio Website: a bilingual portfolio built with plain HTML, CSS and JavaScript. Features listed are English and Persian with RTL, light and dark themes, WCAG AA accessibility, and no frameworks, shown beside a browser split between a light left-to-right view and a dark right-to-left view.">
               </div>
-              <h3 class="entry__title">Personal Portfolio Website</h3>
+              <h3 class="entry__title"><span class="entry__name">Personal Portfolio Website</span></h3>
               <p class="entry__meta" data-i18n="p5.meta">Personal project, 2026</p>
               <p class="entry__desc" data-i18n-html="p5.desc">
                 This site. Built from scratch in plain HTML, CSS and JavaScript,
@@ -594,10 +593,6 @@
                 <li class="chip" data-i18n="web.a11y">Accessibility (WCAG)</li>
               </ul>
               <div class="entry__links">
-                <a class="link" href="https://rohamabootorabian.github.io"
-                   target="_blank" rel="noopener" data-i18n-aria="p5.ariaLive"
-                   aria-label="Open the live portfolio site (opens in a new tab)"
-                   data-i18n="work.live">Live site</a>
                 <a class="link" href="https://github.com/RohamAbootorabian/RohamAbootorabian.github.io"
                    target="_blank" rel="noopener" data-i18n-aria="p5.aria"
                    aria-label="View the portfolio source on GitHub (opens in a new tab)"
@@ -611,7 +606,7 @@
                      loading="lazy" decoding="async" data-i18n-alt="p6.alt"
                      alt="Flask Library API: a REST API for a library built with Flask. Features listed are 12 REST endpoints, books, users and reservations, a JSON persistence layer, and an OpenAPI spec with tests, shown beside an API client listing GET, POST, PUT and DELETE endpoints with a 200 OK response.">
               </div>
-              <h3 class="entry__title">Flask Library API</h3>
+              <h3 class="entry__title"><span class="entry__name">Flask Library API</span></h3>
               <p class="entry__meta" data-i18n="p6.meta">Course project at Amirkabir University, 2025</p>
               <p class="entry__desc" data-i18n-html="p6.desc">
                 A REST API for a library (books, users and reservations), built with
@@ -643,7 +638,7 @@
                      loading="lazy" decoding="async" data-i18n-alt="p1.alt"
                      alt="Simple Messenger: a real-time messaging app built with Python and PyQt. Features listed are sign up and log in, real-time messaging, message history, and modular architecture, shown beside a mockup of the chat interface.">
               </div>
-              <h3 class="entry__title">Simple Messenger</h3>
+              <h3 class="entry__title"><span class="entry__name">Simple Messenger</span></h3>
               <p class="entry__meta" data-i18n="p1.meta">Team project at Amirkabir University, 2024</p>
               <p class="entry__desc" data-i18n-html="p1.desc">
                 A real-time messaging app in Python combining socket programming,
@@ -673,7 +668,7 @@
                      loading="lazy" decoding="async" data-i18n-alt="p2.alt"
                      alt="Virtual File System: a Unix-like file system with a command-line interface. Features listed are Unix-style commands, directory tree structure, absolute and relative paths, and in-place file editing, shown beside a terminal window running mkdir, cd, touch, ls and cat.">
               </div>
-              <h3 class="entry__title">Virtual File System</h3>
+              <h3 class="entry__title"><span class="entry__name">Virtual File System</span></h3>
               <p class="entry__meta" data-i18n="p2.meta">Course project at Amirkabir University, 2024</p>
               <p class="entry__desc" data-i18n-html="p2.desc">
                 A Unix-like virtual file system with a command-line interface, built in
@@ -703,7 +698,7 @@
                      loading="lazy" decoding="async" data-i18n-alt="p3.alt"
                      alt="SmartBankATM: a desktop ATM simulator built with Python and PyQt6, in Persian and English. Features listed are balance enquiry, account transfers, form validation, and PIN change and withdrawal, shown beside an ATM screen mockup.">
               </div>
-              <h3 class="entry__title">SmartBankATM</h3>
+              <h3 class="entry__title"><span class="entry__name">SmartBankATM</span></h3>
               <p class="entry__meta" data-i18n="p3.meta">Personal project, 2024</p>
               <p class="entry__desc" data-i18n-html="p3.desc">
                 An ATM simulator built with Python and PyQt6, featuring a bilingual
@@ -731,7 +726,7 @@
                      loading="lazy" decoding="async" data-i18n-alt="p4.alt"
                      alt="Library Management System: a role-based library system written in C. Features listed are librarian and student roles, add, edit and delete books, borrow request approval, and persistent file storage, shown beside a book catalogue mockup.">
               </div>
-              <h3 class="entry__title">Library Management System</h3>
+              <h3 class="entry__title"><span class="entry__name">Library Management System</span></h3>
               <p class="entry__meta" data-i18n="p4.meta">Course project at Amirkabir University, 2024</p>
               <p class="entry__desc" data-i18n-html="p4.desc">
                 A role-based library system written in C. Librarians can add, edit,
@@ -807,7 +802,7 @@
     </div>
   </footer>
 
-  <script src="i18n.js?v=11"></script>
-  <script src="script.js?v=11"></script>
+  <script src="i18n.js?v=12"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
